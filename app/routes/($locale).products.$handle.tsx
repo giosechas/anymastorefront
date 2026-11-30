@@ -46,7 +46,9 @@ import {
   getPdpAnatomia,
   getPdpInci,
   getPdpPao,
+  getPdpRaccolta,
 } from '~/lib/pdpContent';
+import type {RaccoltaRow} from '~/lib/pdpContent';
 import {pickLocale, getLocaleFromParam} from '~/lib/locale';
 import {getPdpBreadcrumbs} from '~/lib/structuredData';
 import {useLocale, useT} from '~/lib/i18n';
@@ -153,7 +155,7 @@ async function loadCriticalData({context, params, request}: Route.LoaderArgs) {
   redirectIfHandleIsLocalized(request, {handle, data: product});
 
   const anima = findAnimaByCollectionHandle(
-    product.collections.nodes.find((c) => c.handle.startsWith('anima-'))
+    product.collections.nodes.find((c: {handle: string}) => c.handle.startsWith('anima-'))
       ?.handle,
   );
 
@@ -277,6 +279,7 @@ export default function Product() {
   const anatomia = getPdpAnatomia(product.productType, code);
   const inci = getPdpInci(product.productType, colorTag);
   const pao = getPdpPao(product.productType);
+  const raccolta = getPdpRaccolta(product.productType);
   const rawPdpTabs: (PdpTab | null)[] = [
     descrizione
       ? {key: 'descrizione', label: t('pdp.descrizione'), content: descrizione}
@@ -297,6 +300,13 @@ export default function Product() {
         <span className="italic text-nero/40">{t('pdp.ingredientiInArrivo')}</span>
       ),
     },
+    raccolta
+      ? {
+          key: 'caratteristicheAmbientali',
+          label: t('pdp.caratteristicheAmbientali'),
+          content: <RaccoltaTable rows={raccolta} />,
+        }
+      : null,
   ];
   const pdpTabs = rawPdpTabs.filter((tab): tab is PdpTab => tab !== null);
   const displayTitle = getComposedTitle(product.productType, colorTag, code);
@@ -705,6 +715,48 @@ function InciContent({inci, pao}: {inci: string; pao: string | undefined}) {
           PAO: {pao}
         </span>
       )}
+    </div>
+  );
+}
+
+/** The CONAI disposal table as printed on the box: one row per component,
+ * with its regulated code and the material bin it goes in. */
+function RaccoltaTable({rows}: {rows: RaccoltaRow[]}) {
+  const t = useT();
+  const cell = 'border border-nero/20 px-2 py-1.5';
+  return (
+    <div className="max-w-xs">
+      <table className="w-full border-collapse text-[11px] text-nero/70">
+        <thead>
+          <tr>
+            <th
+              colSpan={3}
+              className={`${cell} text-center text-[10px] font-medium uppercase tracking-[0.1em]`}
+            >
+              {t('pdp.raccoltaTitolo')}
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row) => (
+            <tr key={row.part}>
+              <th
+                scope="row"
+                className={`${cell} text-left text-[10px] font-normal uppercase tracking-[0.06em]`}
+              >
+                {t(`pdp.raccoltaParte.${row.part}`)}
+              </th>
+              <td className={`${cell} text-center`}>{row.code}</td>
+              <td className={cell}>
+                {t(`pdp.raccoltaMateriale.${row.material}`)}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p className="mt-2 text-[10px] uppercase tracking-[0.06em] text-nero/50">
+        {t('pdp.raccoltaComune')}
+      </p>
     </div>
   );
 }
