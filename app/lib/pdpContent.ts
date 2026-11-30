@@ -195,6 +195,46 @@ const PAO: Record<Category, string> = {
   MASCARA: '6M',
 };
 
+/** Packaging disposal codes printed on the box (Italian CONAI labelling).
+ * `part` and `material` are translation keys under pdp.raccolta*; the code
+ * itself is a regulated string and is never translated. */
+export type RaccoltaRow = {part: string; code: string; material: string};
+
+const ASTUCCIO: RaccoltaRow = {
+  part: 'astuccio',
+  code: 'C/PAP 81',
+  material: 'carta',
+};
+const TAPPO: RaccoltaRow = {
+  part: 'tappo',
+  code: 'C/ALU 90',
+  material: 'alluminio',
+};
+
+const RACCOLTA: Record<Category, RaccoltaRow[]> = {
+  LIPSTICK: [
+    ASTUCCIO,
+    {part: 'base', code: 'C/FE 92', material: 'acciaio'},
+    TAPPO,
+  ],
+  MASCARA: [
+    ASTUCCIO,
+    {part: 'base', code: 'C/FE 92', material: 'acciaio'},
+    TAPPO,
+  ],
+  GLOSS: [
+    ASTUCCIO,
+    {part: 'flacone', code: 'PETG 7', material: 'plastica'},
+    TAPPO,
+  ],
+};
+
+export function getPdpRaccolta(productType: string): RaccoltaRow[] | undefined {
+  const category = getCategoryKey(productType);
+  if (!category) return undefined;
+  return RACCOLTA[category];
+}
+
 const MODO_USO: Record<LocaleCode, Record<Category, string>> = {
   IT: {
     LIPSTICK:
