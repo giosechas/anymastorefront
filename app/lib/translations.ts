@@ -201,6 +201,10 @@ export const TRANSLATIONS = {
       anatomia: 'Anatomia',
       ingredienti: 'Ingredienti / INCI',
       ingredientiInArrivo: 'In arrivo',
+      inciAvvertenzaAllergie:
+        'La composizione di tutti i nostri prodotti è dettagliata sull’imballaggio. In caso di allergia, controllare sempre la composizione sull’imballaggio prima dell’uso.',
+      inciAvvertenzaRiciclo:
+        'A seconda del luogo di residenza, potrebbe non essere necessario sciacquare questa confezione dopo l’uso. Consultare le istruzioni locali per la raccolta differenziata.',
       modoUso: "Modo d'uso",
       tiPotrebberoAncePiacere: 'Ti potrebbero piacere anche',
     },
@@ -609,6 +613,10 @@ export const TRANSLATIONS = {
       anatomia: 'Anatomy',
       ingredienti: 'Ingredients / INCI',
       ingredientiInArrivo: 'Coming soon',
+      inciAvvertenzaAllergie:
+        'The composition of all our products is detailed on the packaging. If you have allergies, always check the composition on the packaging before use.',
+      inciAvvertenzaRiciclo:
+        'Depending on where you live, you may not need to rinse this packaging after use. Check your local recycling guidelines.',
       modoUso: 'How to use',
       tiPotrebberoAncePiacere: 'You might also like',
     },
@@ -1017,6 +1025,10 @@ export const TRANSLATIONS = {
       anatomia: 'Anatomía',
       ingredienti: 'Ingredientes / INCI',
       ingredientiInArrivo: 'Muy pronto',
+      inciAvvertenzaAllergie:
+        'La composición de todos nuestros productos está detallada en el embalaje. En caso de alergia, consulte siempre la composición del embalaje antes de usarlo.',
+      inciAvvertenzaRiciclo:
+        'Según el lugar de residencia, puede que no sea necesario enjuagar este envase después de usarlo. Consulte las instrucciones locales de reciclaje.',
       modoUso: 'Modo de uso',
       tiPotrebberoAncePiacere: 'También te podría gustar',
     },
