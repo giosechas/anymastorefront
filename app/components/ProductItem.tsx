@@ -177,6 +177,7 @@ export function ProductItem({
           )}
           <div className="absolute right-2 top-2 z-10 flex flex-col gap-2">
             <WishlistHeart
+              className="shadow-sm"
               item={{
                 id: product.id,
                 handle: product.handle,
@@ -199,7 +200,7 @@ export function ProductItem({
                   lines={[
                     {merchandiseId: variant.id, quantity: 1, selectedVariant: variant},
                   ]}
-                  className="flex h-8 w-8 items-center justify-center rounded-full bg-paper/80 backdrop-blur-sm transition-transform hover:scale-110"
+                  className="flex h-10 w-10 items-center justify-center rounded-full bg-paper/90 shadow-sm backdrop-blur-sm transition-transform hover:scale-110"
                 >
                   <CartAddIcon />
                 </AddToCartButton>
@@ -277,7 +278,7 @@ function CartAddIcon() {
   return (
     <svg
       viewBox="0 0 24 24"
-      className="h-4 w-4"
+      className="h-5 w-5"
       fill="none"
       stroke="var(--nero)"
       strokeWidth={1.5}
