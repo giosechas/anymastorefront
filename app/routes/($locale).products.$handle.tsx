@@ -690,9 +690,16 @@ function PdpDetailTabs({tabs}: {tabs: PdpTab[]}) {
 }
 
 function InciContent({inci, pao}: {inci: string; pao: string | undefined}) {
+  const t = useT();
   return (
     <div>
       <p className="text-[11px] leading-relaxed text-[#888]">{inci}</p>
+      <p className="mt-4 text-[11px] leading-relaxed text-[#888]">
+        {t('pdp.inciAvvertenzaAllergie')}
+      </p>
+      <p className="mt-2 text-[11px] leading-relaxed text-[#888]">
+        {t('pdp.inciAvvertenzaRiciclo')}
+      </p>
       {pao && (
         <span className="mt-3 inline-block rounded border border-nero/15 px-2 py-0.5 text-[10px] uppercase tracking-[0.08em] text-nero/50">
           PAO: {pao}
