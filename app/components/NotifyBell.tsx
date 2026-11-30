@@ -21,11 +21,11 @@ export function NotifyBell({
         e.stopPropagation();
         toggleNotifyItem(productId);
       }}
-      className={`z-10 flex h-8 w-8 items-center justify-center rounded-full bg-paper/80 backdrop-blur-sm transition-transform hover:scale-110 ${className}`}
+      className={`z-10 flex h-10 w-10 items-center justify-center rounded-full bg-paper/90 shadow-sm backdrop-blur-sm transition-transform hover:scale-110 ${className}`}
     >
       <svg
         viewBox="0 0 24 24"
-        className="h-4 w-4"
+        className="h-5 w-5"
         fill={requested ? 'var(--gold)' : 'none'}
         stroke={requested ? 'var(--gold)' : 'var(--nero)'}
         strokeWidth={1.5}
