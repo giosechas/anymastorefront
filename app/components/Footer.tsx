@@ -2,7 +2,8 @@ import {Suspense, useState} from 'react';
 import {Await, Link, NavLink} from 'react-router';
 import type {FooterQuery, HeaderQuery} from 'storefrontapi.generated';
 import wordmarkBlack from '~/assets/anyma-logo-wordmark.png';
-import {LEGAL_POLICIES} from '~/lib/legalContent';
+import {LEGAL_POLICIES, SELLER_LINE} from '~/lib/legalContent';
+import {openCookiePreferences} from '~/components/CookieBanner';
 import {useLocale, useT} from '~/lib/i18n';
 import {
   TrackOrderMenuItem,
@@ -92,6 +93,12 @@ export function Footer({
                   ))}
                 </div>
                 <LegalMenu />
+              </div>
+              {/* Art. 2250 c.c. — company data visible on every page. */}
+              <div className="mx-auto max-w-6xl px-6 pb-4">
+                <p className="text-center text-[10px] leading-relaxed text-paper/40 sm:text-left">
+                  {SELLER_LINE}
+                </p>
               </div>
             </div>
           </footer>
@@ -275,6 +282,18 @@ function LegalMenu() {
                 </Link>
               </li>
             ))}
+            <li>
+              <button
+                type="button"
+                onClick={() => {
+                  setOpen(false);
+                  openCookiePreferences();
+                }}
+                className="text-left text-xs uppercase tracking-[0.05em] text-paper/70 transition-colors hover:text-fuchsia"
+              >
+                Preferenze cookie
+              </button>
+            </li>
           </ul>
         </div>
       )}
