@@ -1,9 +1,14 @@
 import {Link, redirect} from 'react-router';
 import type {Route} from './+types/legale.$slug';
-import {getLegalPolicy, LEGAL_POLICIES} from '~/lib/legalContent';
+import {
+  getLegalPolicy,
+  LEGAL_POLICIES,
+  LEGAL_REDIRECTS,
+} from '~/lib/legalContent';
 
 const REDIRECTS: Record<string, string> = {
   privacy: 'privacy-policy',
+  ...LEGAL_REDIRECTS,
 };
 
 export const meta: Route.MetaFunction = ({data}) => {
@@ -46,6 +51,47 @@ export default function LegalPolicyPage({loaderData}: Route.ComponentProps) {
             <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-nero/80">
               {section.body}
             </p>
+            {section.tables?.map((table) => (
+              <div
+                key={table.caption ?? table.headers.join('|')}
+                className="mt-5 overflow-x-auto"
+              >
+                {table.caption ? (
+                  <p className="mb-2 text-xs uppercase tracking-[0.15em] text-nero/50">
+                    {table.caption}
+                  </p>
+                ) : null}
+                <table className="w-full border-collapse text-left text-xs leading-relaxed text-nero/80">
+                  <thead>
+                    <tr>
+                      {table.headers.map((header) => (
+                        <th
+                          key={header}
+                          scope="col"
+                          className="border border-nero/20 px-2 py-1.5 font-display text-[11px] uppercase tracking-[0.08em] text-nero"
+                        >
+                          {header}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {table.rows.map((row) => (
+                      <tr key={row.join('|')}>
+                        {row.map((cell, index) => (
+                          <td
+                            key={`${row[0]}-${index}`}
+                            className="border border-nero/20 px-2 py-1.5 align-top"
+                          >
+                            {cell}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ))}
           </div>
         ))}
       </div>

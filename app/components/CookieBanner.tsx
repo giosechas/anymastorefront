@@ -6,6 +6,15 @@ const STORAGE_KEY = 'anyma-cookie-consent';
 const META_PIXEL_ID = '1678919793761528';
 const GA4_ID = 'G-J46BQEYZZ0';
 
+/** Lets the footer reopen the banner, as the cookie policy promises. */
+export const COOKIE_PREFERENCES_EVENT = 'anyma:cookie-preferences';
+
+export function openCookiePreferences() {
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new Event(COOKIE_PREFERENCES_EVENT));
+  }
+}
+
 type Consent = 'accepted' | 'rejected';
 
 declare global {
@@ -135,6 +144,14 @@ export function CookieBanner() {
     } catch {
       setVisible(true);
     }
+  }, []);
+
+  useEffect(() => {
+    function reopen() {
+      setVisible(true);
+    }
+    window.addEventListener(COOKIE_PREFERENCES_EVENT, reopen);
+    return () => window.removeEventListener(COOKIE_PREFERENCES_EVENT, reopen);
   }, []);
 
   const isFirstRender = useRef(true);
