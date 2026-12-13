@@ -14,13 +14,17 @@ import {
   getCategoryLabel,
 } from '~/lib/productCopy';
 import {findAnimaByTag} from '~/lib/animas';
+import {sortByProductType} from '~/lib/productOrder';
 import {useCallback, useMemo, useState} from 'react';
 
 export const meta: Route.MetaFunction = ({params}) => {
   const code = getLocaleFromParam(params.locale);
   return [
     {title: TRANSLATIONS[code].allProducts.metaTitle},
-    {name: 'description', content: TRANSLATIONS[code].allProducts.metaDescription},
+    {
+      name: 'description',
+      content: TRANSLATIONS[code].allProducts.metaDescription,
+    },
   ];
 };
 
@@ -71,7 +75,10 @@ const COMING_SOON_COLORS: Record<string, string[]> = {
   'Lip Gloss': ['CHOCOLATE', 'CHERRY'],
 };
 
-function isComingSoonSku(productType: string, colorTag: string | undefined): boolean {
+function isComingSoonSku(
+  productType: string,
+  colorTag: string | undefined,
+): boolean {
   if (!colorTag) return false;
   return COMING_SOON_COLORS[productType]?.includes(colorTag) ?? false;
 }
@@ -112,7 +119,8 @@ function sortProducts(
     case 'newest':
       return sorted.reverse();
     default:
-      return sorted;
+      // "Consigliati": the house sequence — glosses, lipsticks, mascara.
+      return sortByProductType(sorted);
   }
 }
 
@@ -294,9 +302,7 @@ export default function AllProducts() {
       finitura: countFor('finitura', (p) => getProductFinish(p)),
       disponibilita: countFor('disponibilita', (p) => {
         const color = getProductColor(p);
-        return isComingSoonSku(p.productType, color)
-          ? 'coming'
-          : 'available';
+        return isComingSoonSku(p.productType, color) ? 'coming' : 'available';
       }),
     };
   }, [
@@ -366,10 +372,7 @@ export default function AllProducts() {
   const productCountLabel =
     filtered.length === 1
       ? t('allProducts.productCountOne')
-      : t('allProducts.productCount').replace(
-          '{n}',
-          String(filtered.length),
-        );
+      : t('allProducts.productCount').replace('{n}', String(filtered.length));
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12">
@@ -424,13 +427,15 @@ export default function AllProducts() {
             </div>
           ) : (
             <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-6">
-              {filtered.map((product: CollectionItemFragment, index: number) => (
-                <ProductItem
-                  key={product.id}
-                  product={product}
-                  loading={index < 6 ? 'eager' : undefined}
-                />
-              ))}
+              {filtered.map(
+                (product: CollectionItemFragment, index: number) => (
+                  <ProductItem
+                    key={product.id}
+                    product={product}
+                    loading={index < 6 ? 'eager' : undefined}
+                  />
+                ),
+              )}
             </div>
           )}
         </div>
@@ -634,9 +639,7 @@ function FilterPanel({
                 count={count}
                 active={active}
                 disabled={count === 0 && !active}
-                onClick={() =>
-                  setFilter('disponibilita', active ? [] : [val])
-                }
+                onClick={() => setFilter('disponibilita', active ? [] : [val])}
               />
             );
           })}
@@ -790,11 +793,7 @@ function XIcon({size = 12}: {size?: number}) {
 function FilterIcon() {
   return (
     <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none">
-      <path
-        d="M2 4h12M4 8h8M6 12h4"
-        stroke="currentColor"
-        strokeWidth="1.2"
-      />
+      <path d="M2 4h12M4 8h8M6 12h4" stroke="currentColor" strokeWidth="1.2" />
     </svg>
   );
 }

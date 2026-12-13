@@ -134,10 +134,7 @@ export const TRANSLATIONS = {
       ],
       discoverAnyme: 'Scopri chi sei',
       shopNow: 'Tu sai chi sei',
-      rotatingCta: [
-        'Scegli i tuoi prodotti',
-        'Voglio essere la prima',
-      ],
+      rotatingCta: ['Scegli i tuoi prodotti', 'Voglio essere la prima'],
     },
     animaGrid: {
       le6Anyme: 'Che donna ti senti oggi?',
@@ -150,7 +147,8 @@ export const TRANSLATIONS = {
     },
     packSection: {
       title: 'Componi il tuo Pack',
-      subtitle: 'Rossetto, gloss e mascara nella tua Anyma. Un rituale completo in un solo gesto.',
+      subtitle:
+        'Rossetto, gloss e mascara nella tua Anyma. Un rituale completo in un solo gesto.',
       cta: 'Componi il tuo Pack',
     },
     brandStory: {
@@ -183,6 +181,9 @@ export const TRANSLATIONS = {
       cambiaLaTuaAnyma: 'Cambia la tua Anyma',
       anymaLabel: (name: string) => `Anyma ${name}`,
       inArrivo: 'In arrivo',
+      caricaAltri: 'Carica altri',
+      caricaPrecedenti: 'Carica precedenti',
+      caricamento: 'Caricamento…',
     },
     pdp: {
       cambiaAnymaStessoColore: 'Cambia Anyma, stesso colore',
@@ -265,7 +266,8 @@ export const TRANSLATIONS = {
       appliedGiftCards: 'Carte regalo applicate',
       giftCardCode: 'Codice carta regalo',
       applyGiftCardCode: 'Applica carta regalo',
-      removeGiftCard: (last: string) => `Rimuovi la carta regalo che termina in ${last}`,
+      removeGiftCard: (last: string) =>
+        `Rimuovi la carta regalo che termina in ${last}`,
       shippingNote: 'Spedizione calcolata al checkout',
       freeShipping: 'Spedizione gratuita',
       secureCheckout: 'Checkout sicuro e crittografato',
@@ -292,7 +294,7 @@ export const TRANSLATIONS = {
       originQuote1: 'La vera rivoluzione è la verità.',
       originQuote2: "È l'identità.",
       originP2:
-        "Non si tratta di essere insoliti a tutti i costi. Si tratta di essere incredibilmente sé stesse. Da questa consapevolezza è nata ANYMA BEAUTY: il primo ecosistema italiano in cui estetica, identità e crescita si incontrano per darti lo spazio e gli strumenti per esprimerti. Senza scuse.",
+        'Non si tratta di essere insoliti a tutti i costi. Si tratta di essere incredibilmente sé stesse. Da questa consapevolezza è nata ANYMA BEAUTY: il primo ecosistema italiano in cui estetica, identità e crescita si incontrano per darti lo spazio e gli strumenti per esprimerti. Senza scuse.',
       voidEyebrow: 'Il vuoto che abbiamo visto',
       voidTitle: 'Un mercato di pack identici',
       voidP1:
@@ -314,7 +316,8 @@ export const TRANSLATIONS = {
       truthListLeopard: 'per i giorni di energia feroce e presenza assoluta.',
       truthListCandyRosa:
         'per i momenti in cui decidi che la leggerezza è il tuo atto di coraggio più grande.',
-      truthListStreet: 'per muoverti nel mondo a tuo agio ovunque, senza filtri.',
+      truthListStreet:
+        'per muoverti nel mondo a tuo agio ovunque, senza filtri.',
       craftEyebrow: 'La nostra unicità',
       craftTitle: 'Tecnologia emotiva made in Italy',
       craftP1:
@@ -356,7 +359,8 @@ export const TRANSLATIONS = {
       ilPackaging: 'Il packaging:',
       scarcity:
         'Solo ~42 pezzi al mondo per questa combinazione, lotto di pre-lancio di 800 unità.',
-      bullet1: "Rituale completo: i tre gesti della tua giornata, un'unica energia.",
+      bullet1:
+        "Rituale completo: i tre gesti della tua giornata, un'unica energia.",
       bullet2: "Spedizione sempre gratuita su tutto l'ordine.",
       bullet3: 'ANYMA Tote Bag in omaggio con ogni trittico.',
       totalePack: 'Totale Pack',
@@ -376,7 +380,8 @@ export const TRANSLATIONS = {
     },
     allProducts: {
       metaTitle: 'Anyma Beauty | Tutti i Prodotti',
-      metaDescription: 'Esplora rossetti, lip gloss e mascara del pre-lancio ANYMA: 800 unità, formule italiane e un packaging che racconta chi sei.',
+      metaDescription:
+        'Esplora rossetti, lip gloss e mascara del pre-lancio ANYMA: 800 unità, formule italiane e un packaging che racconta chi sei.',
       title: 'Tutti i Prodotti',
       filterButton: 'Filtra',
       showResults: 'Mostra {n} prodotti',
@@ -408,14 +413,17 @@ export const TRANSLATIONS = {
       namePlaceholder: 'Il tuo nome',
       emailLabel: 'Email',
       emailPlaceholder: 'La tua email',
-      consentLabel: 'Voglio ricevere in anteprima novità, accessi riservati e vantaggi dedicati',
+      consentLabel:
+        'Voglio ricevere in anteprima novità, accessi riservati e vantaggi dedicati',
       privacyLink: 'Privacy Policy',
       submitButton: 'Riserva il tuo posto — nessun pagamento adesso',
       confirmTitle: 'Sei nella lista.',
       confirmBody: 'Ti scriveremo prima di tutti.',
-      cartNote: 'Stiamo preparando il primo lotto. Prenota per essere tra le prime.',
+      cartNote:
+        'Stiamo preparando il primo lotto. Prenota per essere tra le prime.',
       errorRetry: 'Qualcosa non ha funzionato. Riprova.',
-      consentRequired: 'Per procedere, accetta di ricevere le nostre comunicazioni.',
+      consentRequired:
+        'Per procedere, accetta di ricevere le nostre comunicazioni.',
       submitting: 'Prenotazione in corso…',
     },
     prossimamente: {
@@ -466,7 +474,7 @@ export const TRANSLATIONS = {
       returnOrder: 'Online Returns',
       returnOrderHeadline: 'How do I return an item?',
       returnOrderBody:
-        'You have 14 days from delivery to request a return. The product must be sealed and unused. Enter your order number and email: we\'ll reply within 48 hours with return shipping instructions.',
+        "You have 14 days from delivery to request a return. The product must be sealed and unused. Enter your order number and email: we'll reply within 48 hours with return shipping instructions.",
       sendRequest: 'Send request',
       returnRequestSubject: 'Return request',
       returnItemsLabel: 'Item(s) to return: ',
@@ -561,10 +569,7 @@ export const TRANSLATIONS = {
       ],
       discoverAnyme: 'Discover who you are',
       shopNow: 'You know who you are',
-      rotatingCta: [
-        'Choose your products',
-        'I want to be first',
-      ],
+      rotatingCta: ['Choose your products', 'I want to be first'],
     },
     animaGrid: {
       le6Anyme: 'What woman do you feel like today?',
@@ -577,7 +582,8 @@ export const TRANSLATIONS = {
     },
     packSection: {
       title: 'Build your Pack',
-      subtitle: 'Lipstick, gloss and mascara in your Anyma. A complete ritual in one gesture.',
+      subtitle:
+        'Lipstick, gloss and mascara in your Anyma. A complete ritual in one gesture.',
       cta: 'Build your Pack',
     },
     brandStory: {
@@ -589,7 +595,7 @@ export const TRANSLATIONS = {
       postiLimitati: 'Limited spots',
       title: 'Become Anyma Prima',
       subtitle:
-        'We\'ll write to you with all the details before launch. Benefits reserved for ANYMA Prime.',
+        "We'll write to you with all the details before launch. Benefits reserved for ANYMA Prime.",
       countOf: (total: number) => `of ${total} ANYMA already in`,
       thanks: "Thanks — we'll let you know when your spot opens up.",
       emailPlaceholder: 'Your email',
@@ -610,6 +616,9 @@ export const TRANSLATIONS = {
       cambiaLaTuaAnyma: 'Change your Anyma',
       anymaLabel: (name: string) => `Anyma ${name}`,
       inArrivo: 'Coming soon',
+      caricaAltri: 'Load more',
+      caricaPrecedenti: 'Load previous',
+      caricamento: 'Loading…',
     },
     pdp: {
       cambiaAnymaStessoColore: 'Change Anyma, same color',
@@ -653,7 +662,7 @@ export const TRANSLATIONS = {
     social: {
       seguici: 'Follow us',
       guardaciSu: 'Find us on',
-      body: "Backstage, textures, souls in motion: the most real side of the brand lives on social, even before the shop.",
+      body: 'Backstage, textures, souls in motion: the most real side of the brand lives on social, even before the shop.',
       segui: (handle: string) => `Follow ${handle}`,
     },
     instagram: {
@@ -727,7 +736,7 @@ export const TRANSLATIONS = {
       voidP2:
         "But the biggest void wasn't visual, it was emotional. Traditional beauty talks endlessly about the tube, never about you. We read chemical formulas, ultra-long-lasting pigments, promises of instant volume. But not a single word about how you actually feel in front of the mirror at 7:30 in the morning, or the energy you're looking for when you open your makeup bag.",
       voidP3:
-        "The ritual of make-up was stolen from people, reduced to a mechanical routine, an aesthetic to hide behind, rushed through just to meet a social norm.",
+        'The ritual of make-up was stolen from people, reduced to a mechanical routine, an aesthetic to hide behind, rushed through just to meet a social norm.',
       voidQuote1: 'We saw this void.',
       voidQuote2: 'And we decided to give you back your moment.',
       truthEyebrow: 'The fundamental truth',
@@ -741,7 +750,8 @@ export const TRANSLATIONS = {
       truthListLeopard: 'for days of fierce energy and absolute presence.',
       truthListCandyRosa:
         'for the moments you decide lightness is your greatest act of courage.',
-      truthListStreet: 'to move through the world at ease anywhere, no filters.',
+      truthListStreet:
+        'to move through the world at ease anywhere, no filters.',
       craftEyebrow: 'What makes us unique',
       craftTitle: 'Emotional technology, made in Italy',
       craftP1:
@@ -757,7 +767,7 @@ export const TRANSLATIONS = {
       labP2:
         "We don't just choose ingredients. We study them, test them, reformulate them until every texture, every color, every scent note answers to a single criterion: being worthy of the soul that will hold it.",
       labP3:
-        "Our labs are where a lipstick stops being a product and becomes a tool. Where a lip gloss finish is calibrated in natural light, not under office neon. Where a mascara is tested in real life, not just in the lab.",
+        'Our labs are where a lipstick stops being a product and becomes a tool. Where a lip gloss finish is calibrated in natural light, not under office neon. Where a mascara is tested in real life, not just in the lab.',
       labP4:
         'Every ANYMA BEAUTY formula complies with EU Regulation (EC) No. 1223/2009, the strictest regulatory framework in the world for cosmetic safety. But compliance is the starting point, not the finish line. We go further: we select Italian and European raw materials, avoid industrial shortcuts, and treat every batch as if it were the only one.',
       labP5:
@@ -783,13 +793,14 @@ export const TRANSLATIONS = {
       ilPackaging: 'The packaging:',
       scarcity:
         'Only ~42 pieces in the world for this combination, from an 800-unit pre-launch batch.',
-      bullet1: 'A complete ritual: the three gestures of your day, one single energy.',
+      bullet1:
+        'A complete ritual: the three gestures of your day, one single energy.',
       bullet2: 'Always free shipping on the whole order.',
       bullet3: 'A free ANYMA Tote Bag with every trio.',
       totalePack: 'Pack total',
       vaiAlPagamento: 'Go to checkout',
       attitudeLeopard:
-        "Leopard is the soul of someone who takes up her own space without apologizing: magnetic presence, grit that protects sensitivity instead of hiding it.",
+        'Leopard is the soul of someone who takes up her own space without apologizing: magnetic presence, grit that protects sensitivity instead of hiding it.',
       packagingLeopard:
         'Sculptures in aluminum and acrylic: bronze-gold glaze, raised leopard spots, glossy gold chevron.',
       attitudeCandyRosa:
@@ -803,7 +814,8 @@ export const TRANSLATIONS = {
     },
     allProducts: {
       metaTitle: 'Anyma Beauty | All Products',
-      metaDescription: 'Explore lipsticks, lip glosses and mascaras from the ANYMA pre-launch: 800 units, Italian formulas and packaging that tells your story.',
+      metaDescription:
+        'Explore lipsticks, lip glosses and mascaras from the ANYMA pre-launch: 800 units, Italian formulas and packaging that tells your story.',
       title: 'All Products',
       filterButton: 'Filter',
       showResults: 'Show {n} products',
@@ -835,12 +847,14 @@ export const TRANSLATIONS = {
       namePlaceholder: 'Your name',
       emailLabel: 'Email',
       emailPlaceholder: 'Your email',
-      consentLabel: 'I want to receive exclusive news, early access, and dedicated perks',
+      consentLabel:
+        'I want to receive exclusive news, early access, and dedicated perks',
       privacyLink: 'Privacy Policy',
       submitButton: 'Reserve your spot — no payment now',
       confirmTitle: "You're on the list.",
       confirmBody: "We'll write to you before everyone.",
-      cartNote: "We're preparing the first batch. Reserve to be among the first.",
+      cartNote:
+        "We're preparing the first batch. Reserve to be among the first.",
       errorRetry: 'Something went wrong. Please try again.',
       consentRequired: 'Please agree to receive our updates to continue.',
       submitting: 'Reserving…',
@@ -849,7 +863,7 @@ export const TRANSLATIONS = {
       metaTitle: 'Anyma Beauty | Coming Soon',
       heroTitle: 'New souls on the way.',
       heroSubtitle: "We're creating them with the women who'll wear them.",
-      body: "Leopard, Candy and Street are the opening chapter. The next souls will be shaped by the feedback of our ANYMA Prime — the first women who chose ANYMA. Want to be one of them?",
+      body: 'Leopard, Candy and Street are the opening chapter. The next souls will be shaped by the feedback of our ANYMA Prime — the first women who chose ANYMA. Want to be one of them?',
       emailPlaceholder: 'Leave your email',
       subscribe: 'Notify me',
       thanks: "Thanks! We'll let you know.",
@@ -988,10 +1002,7 @@ export const TRANSLATIONS = {
       ],
       discoverAnyme: 'Descubre quién eres',
       shopNow: 'Tú sabes quién eres',
-      rotatingCta: [
-        'Elige tus productos',
-        'Quiero ser la primera',
-      ],
+      rotatingCta: ['Elige tus productos', 'Quiero ser la primera'],
     },
     animaGrid: {
       le6Anyme: '¿Qué mujer te sientes hoy?',
@@ -1004,7 +1015,8 @@ export const TRANSLATIONS = {
     },
     packSection: {
       title: 'Arma tu Pack',
-      subtitle: 'Labial, gloss y máscara en tu Anyma. Un ritual completo en un solo gesto.',
+      subtitle:
+        'Labial, gloss y máscara en tu Anyma. Un ritual completo en un solo gesto.',
       cta: 'Arma tu Pack',
     },
     brandStory: {
@@ -1037,6 +1049,9 @@ export const TRANSLATIONS = {
       cambiaLaTuaAnyma: 'Cambia tu Anyma',
       anymaLabel: (name: string) => `Anyma ${name}`,
       inArrivo: 'Próximamente',
+      caricaAltri: 'Cargar más',
+      caricaPrecedenti: 'Cargar anteriores',
+      caricamento: 'Cargando…',
     },
     pdp: {
       cambiaAnymaStessoColore: 'Cambia de Anyma, mismo color',
@@ -1119,7 +1134,8 @@ export const TRANSLATIONS = {
       appliedGiftCards: 'Tarjetas de regalo aplicadas',
       giftCardCode: 'Código de tarjeta de regalo',
       applyGiftCardCode: 'Aplicar tarjeta de regalo',
-      removeGiftCard: (last: string) => `Quitar la tarjeta de regalo que termina en ${last}`,
+      removeGiftCard: (last: string) =>
+        `Quitar la tarjeta de regalo que termina en ${last}`,
       shippingNote: 'Envío calculado en el pago',
       freeShipping: 'Envío gratuito',
       secureCheckout: 'Pago seguro y encriptado',
@@ -1168,7 +1184,8 @@ export const TRANSLATIONS = {
       truthListLeopard: 'para los días de energía feroz y presencia absoluta.',
       truthListCandyRosa:
         'para los momentos en que decides que la ligereza es tu acto de valentía más grande.',
-      truthListStreet: 'para moverte por el mundo a gusto en cualquier lugar, sin filtros.',
+      truthListStreet:
+        'para moverte por el mundo a gusto en cualquier lugar, sin filtros.',
       craftEyebrow: 'Nuestra singularidad',
       craftTitle: 'Tecnología emocional hecha en Italia',
       craftP1:
@@ -1230,7 +1247,8 @@ export const TRANSLATIONS = {
     },
     allProducts: {
       metaTitle: 'Anyma Beauty | Todos los Productos',
-      metaDescription: 'Explora labiales, lip glosses y máscaras del pre-lanzamiento ANYMA: 800 unidades, fórmulas italianas y un packaging que cuenta tu historia.',
+      metaDescription:
+        'Explora labiales, lip glosses y máscaras del pre-lanzamiento ANYMA: 800 unidades, fórmulas italianas y un packaging que cuenta tu historia.',
       title: 'Todos los Productos',
       filterButton: 'Filtrar',
       showResults: 'Mostrar {n} productos',
@@ -1262,14 +1280,17 @@ export const TRANSLATIONS = {
       namePlaceholder: 'Tu nombre',
       emailLabel: 'Email',
       emailPlaceholder: 'Tu email',
-      consentLabel: 'Quiero recibir novedades, accesos reservados y ventajas dedicadas',
+      consentLabel:
+        'Quiero recibir novedades, accesos reservados y ventajas dedicadas',
       privacyLink: 'Política de Privacidad',
       submitButton: 'Reserva tu lugar — sin pago por ahora',
       confirmTitle: 'Estás en la lista.',
       confirmBody: 'Te escribiremos antes que a nadie.',
-      cartNote: 'Estamos preparando el primer lote. Reserva para ser de las primeras.',
+      cartNote:
+        'Estamos preparando el primer lote. Reserva para ser de las primeras.',
       errorRetry: 'Algo salió mal. Inténtalo de nuevo.',
-      consentRequired: 'Para continuar, acepta recibir nuestras comunicaciones.',
+      consentRequired:
+        'Para continuar, acepta recibir nuestras comunicaciones.',
       submitting: 'Reservando…',
     },
     prossimamente: {
