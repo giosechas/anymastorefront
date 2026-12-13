@@ -5,8 +5,14 @@ import {PaginatedResourceSection} from '~/components/PaginatedResourceSection';
 import {redirectIfHandleIsLocalized} from '~/lib/redirect';
 import {ProductItem} from '~/components/ProductItem';
 import type {ProductItemFragment} from 'storefrontapi.generated';
-import {ANIME, findAnimaByCollectionHandle, isComingSoonProduct, isHiddenAnimaHandle} from '~/lib/animas';
+import {
+  ANIME,
+  findAnimaByCollectionHandle,
+  isComingSoonProduct,
+  isHiddenAnimaHandle,
+} from '~/lib/animas';
 import {getAnimaAnimalVideo} from '~/lib/animaVideo';
+import {sortByProductType} from '~/lib/productOrder';
 import {pickLocale} from '~/lib/locale';
 import {useLocale, useT} from '~/lib/i18n';
 
@@ -16,9 +22,10 @@ export const meta: Route.MetaFunction = ({data, params}) => {
     : undefined;
   const title = anima ? `Anyma ${anima.name}` : (data?.collection.title ?? '');
   const fullTitle = `Anyma Beauty | ${title}`;
-  const description = anima && data?.collection.description
-    ? data.collection.description.slice(0, 155)
-    : undefined;
+  const description =
+    anima && data?.collection.description
+      ? data.collection.description.slice(0, 155)
+      : undefined;
   const origin = 'https://anyma-beauty.com';
   const prefix = params.locale ? `/${params.locale}` : '';
   const canonical = data?.collection.handle
@@ -26,9 +33,7 @@ export const meta: Route.MetaFunction = ({data, params}) => {
     : undefined;
   const ogImage = data?.collection.image?.url;
 
-  const tags: ReturnType<Route.MetaFunction> = [
-    {title: fullTitle},
-  ];
+  const tags: ReturnType<Route.MetaFunction> = [{title: fullTitle}];
   if (anima?.comingSoon) {
     tags.push({name: 'robots', content: 'noindex, nofollow'});
   }
@@ -40,14 +45,18 @@ export const meta: Route.MetaFunction = ({data, params}) => {
   }
   tags.push(
     {property: 'og:title', content: fullTitle},
-    ...(description ? [{property: 'og:description', content: description}] : []),
+    ...(description
+      ? [{property: 'og:description', content: description}]
+      : []),
     ...(canonical ? [{property: 'og:url', content: canonical}] : []),
     {property: 'og:type', content: 'website'},
     ...(ogImage ? [{property: 'og:image', content: ogImage}] : []),
     {property: 'og:site_name', content: 'Anyma Beauty'},
     {name: 'twitter:card', content: 'summary_large_image'},
     {name: 'twitter:title', content: fullTitle},
-    ...(description ? [{name: 'twitter:description', content: description}] : []),
+    ...(description
+      ? [{name: 'twitter:description', content: description}]
+      : []),
     ...(ogImage ? [{name: 'twitter:image', content: ogImage}] : []),
   );
   return tags;
@@ -70,8 +79,10 @@ export async function loader(args: Route.LoaderArgs) {
 async function loadCriticalData({context, params, request}: Route.LoaderArgs) {
   const {handle} = params;
   const {storefront} = context;
+  // High enough that every Anyma collection arrives in one page, so the
+  // grid shows the whole range at once with no "load more" step.
   const paginationVariables = getPaginationVariables(request, {
-    pageBy: 8,
+    pageBy: 250,
   });
 
   if (!handle) {
@@ -99,7 +110,13 @@ async function loadCriticalData({context, params, request}: Route.LoaderArgs) {
   redirectIfHandleIsLocalized(request, {handle, data: collection});
 
   return {
-    collection,
+    collection: {
+      ...collection,
+      products: {
+        ...collection.products,
+        nodes: sortByProductType(collection.products.nodes),
+      },
+    },
   };
 }
 
