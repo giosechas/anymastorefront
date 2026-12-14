@@ -17,7 +17,7 @@ import {getLipstickModelPhotos} from '~/lib/lipstickModelPhoto';
 import {getGlossModelPhotos} from '~/lib/glossModelPhoto';
 import {getColorTag, getCatalogTitle} from '~/lib/productCopy';
 import {useLocale, useT, useDict} from '~/lib/i18n';
-import {HIDE_PRICES} from '~/lib/config';
+import {HIDE_PRICES, PRELAUNCH_CTA} from '~/lib/config';
 
 const IMAGE_ROTATE_MS = 3000;
 
@@ -41,9 +41,7 @@ export function ProductItem({
   isActive,
 }: {
   product:
-    | CollectionItemFragment
-    | ProductItemFragment
-    | RecommendedProductFragment;
+    CollectionItemFragment | ProductItemFragment | RecommendedProductFragment;
   loading?: 'eager' | 'lazy';
   labelTick?: number;
   cardIndex?: number;
@@ -70,18 +68,20 @@ export function ProductItem({
           handle: product.handle,
           title: product.title,
           ...('tags' in product ? {tags: product.tags} : {}),
-          ...('productType' in product ? {productType: product.productType} : {}),
+          ...('productType' in product
+            ? {productType: product.productType}
+            : {}),
         },
       }
     : undefined;
-  const anima =
-    'tags' in product ? findAnimaByTag(product.tags) : undefined;
+  const anima = 'tags' in product ? findAnimaByTag(product.tags) : undefined;
   const mascaraModelPhoto =
     'productType' in product
       ? getMascaraModelPhoto(product.productType, anima?.handle)
       : undefined;
   const colorTag = 'tags' in product ? getColorTag(product.tags) : undefined;
-  const productType = 'productType' in product ? product.productType : undefined;
+  const productType =
+    'productType' in product ? product.productType : undefined;
   const displayTitle = !productType
     ? product.title
     : getCatalogTitle(productType, colorTag, anima?.name, code);
@@ -165,13 +165,15 @@ export function ProductItem({
               alt={modelPhoto.altText}
               style={{
                 transformOrigin: mascaraModelPhoto
-                  ? MASCARA_EYE_ORIGIN[anima?.key ?? ''] ?? '50% 28%'
+                  ? (MASCARA_EYE_ORIGIN[anima?.key ?? ''] ?? '50% 28%')
                   : '50% 68%',
                 transition:
                   'opacity 250ms ease, transform 500ms cubic-bezier(0.16,1,0.3,1) 250ms',
               }}
               className={`absolute inset-0 z-[2] h-full w-full scale-100 object-cover opacity-0 group-hover:opacity-100 ${
-                mascaraModelPhoto ? 'group-hover:scale-[1.9]' : 'group-hover:scale-[1.15]'
+                mascaraModelPhoto
+                  ? 'group-hover:scale-[1.9]'
+                  : 'group-hover:scale-[1.15]'
               }`}
             />
           )}
@@ -188,7 +190,7 @@ export function ProductItem({
                 price: product.priceRange.minVariantPrice,
               }}
             />
-            {(variant?.availableForSale || HIDE_PRICES) ? (
+            {variant?.availableForSale || PRELAUNCH_CTA ? (
               <div
                 onClick={(e) => {
                   e.preventDefault();
@@ -198,7 +200,11 @@ export function ProductItem({
                 <AddToCartButton
                   onClick={() => open('cart')}
                   lines={[
-                    {merchandiseId: variant.id, quantity: 1, selectedVariant: variant},
+                    {
+                      merchandiseId: variant.id,
+                      quantity: 1,
+                      selectedVariant: variant,
+                    },
                   ]}
                   className="flex h-10 w-10 items-center justify-center rounded-full bg-paper/90 shadow-sm backdrop-blur-sm transition-transform hover:scale-110"
                 >
@@ -206,7 +212,7 @@ export function ProductItem({
                 </AddToCartButton>
               </div>
             ) : (
-              variant && !HIDE_PRICES && <NotifyBell productId={product.id} />
+              variant && !PRELAUNCH_CTA && <NotifyBell productId={product.id} />
             )}
           </div>
         </div>
@@ -214,18 +220,31 @@ export function ProductItem({
           {displayTitle}
         </h4>
       </Link>
-      {HIDE_PRICES ? (
+      {!HIDE_PRICES && (
+        <small className="mt-1 block text-[10px] text-nero/60 no-underline">
+          <Money data={product.priceRange.minVariantPrice} />
+        </small>
+      )}
+      {PRELAUNCH_CTA ? (
         labelTick != null && cardIndex != null && variant ? (
           <AddToCartButton
             onClick={() => open('cart')}
-            lines={[{merchandiseId: variant.id, quantity: 1, selectedVariant: variant}]}
+            lines={[
+              {
+                merchandiseId: variant.id,
+                quantity: 1,
+                selectedVariant: variant,
+              },
+            ]}
             className="mt-2 flex h-9 w-full items-center justify-center border border-fuchsia bg-fuchsia text-[10px] uppercase tracking-[0.12em] text-white transition-colors duration-200 hover:border-gold hover:bg-gold hover:text-nero active:border-gold active:bg-gold active:text-nero group-[.is-active]:border-gold group-[.is-active]:bg-gold group-[.is-active]:text-nero"
           >
             <span className="inline-grid">
               {rotatingLabels.map((label, i) => (
                 <span
                   key={i}
-                  aria-hidden={i !== (cardIndex + labelTick) % rotatingLabels.length}
+                  aria-hidden={
+                    i !== (cardIndex + labelTick) % rotatingLabels.length
+                  }
                   className={`col-start-1 row-start-1 transition-opacity duration-500 ${
                     i === (cardIndex + labelTick) % rotatingLabels.length
                       ? 'opacity-100'
@@ -241,30 +260,40 @@ export function ProductItem({
           variant && (
             <AddToCartButton
               onClick={() => open('cart')}
-              lines={[{merchandiseId: variant.id, quantity: 1, selectedVariant: variant}]}
+              lines={[
+                {
+                  merchandiseId: variant.id,
+                  quantity: 1,
+                  selectedVariant: variant,
+                },
+              ]}
               className="mt-2 flex h-9 w-full items-center justify-center border border-fuchsia bg-fuchsia text-[10px] uppercase tracking-[0.12em] text-white transition-colors duration-200 hover:border-gold hover:bg-gold hover:text-nero active:border-gold active:bg-gold active:text-nero"
             >
               {t('product.soldOut')}
             </AddToCartButton>
           )
         )
-      ) : (
-        <small className="mt-1 block text-[10px] text-nero/60 no-underline">
-          <Money data={product.priceRange.minVariantPrice} />
-        </small>
-      )}
+      ) : null}
 
       {variant && (
         <div className="pointer-events-none absolute inset-0 bottom-[4.75rem] flex items-center justify-center bg-nero/0 opacity-0 transition-all duration-200 group-hover:bg-nero/40 group-hover:opacity-100">
           <div className="pointer-events-auto">
             <AddToCartButton
-              disabled={!variant.availableForSale && !HIDE_PRICES}
+              disabled={!variant.availableForSale && !PRELAUNCH_CTA}
               onClick={() => open('cart')}
-              lines={[{merchandiseId: variant.id, quantity: 1, selectedVariant: variant}]}
+              lines={[
+                {
+                  merchandiseId: variant.id,
+                  quantity: 1,
+                  selectedVariant: variant,
+                },
+              ]}
               className="border border-paper bg-paper/0 px-5 py-2 text-[11px] uppercase tracking-[0.15em] text-paper transition-colors hover:bg-paper hover:text-nero disabled:cursor-not-allowed disabled:opacity-50"
             >
               {variant.availableForSale
-                ? HIDE_PRICES ? t('product.soldOut') : t('product.addToCart')
+                ? PRELAUNCH_CTA
+                  ? t('product.soldOut')
+                  : t('product.addToCart')
                 : t('product.soldOut')}
             </AddToCartButton>
           </div>

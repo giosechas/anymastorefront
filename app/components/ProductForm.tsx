@@ -8,7 +8,7 @@ import type {
 import {AddToCartButton} from './AddToCartButton';
 import {useAside} from './Aside';
 import {useLocale, useT} from '~/lib/i18n';
-import {HIDE_PRICES} from '~/lib/config';
+import {PRELAUNCH_CTA} from '~/lib/config';
 import {PaymentIcons} from './PaymentIcons';
 import type {ProductFragment} from 'storefrontapi.generated';
 
@@ -129,7 +129,10 @@ export function ProductForm({
       </div>
       <AddToCartButton
         className={buttonClassName}
-        disabled={!selectedVariant || (!selectedVariant.availableForSale && !HIDE_PRICES)}
+        disabled={
+          !selectedVariant ||
+          (!selectedVariant.availableForSale && !PRELAUNCH_CTA)
+        }
         onClick={() => {
           open('cart');
         }}
@@ -146,7 +149,9 @@ export function ProductForm({
         }
       >
         {selectedVariant?.availableForSale
-          ? HIDE_PRICES ? t('product.soldOut') : t('product.addToCart')
+          ? PRELAUNCH_CTA
+            ? t('product.soldOut')
+            : t('product.addToCart')
           : t('product.soldOut')}
       </AddToCartButton>
       <PaymentIcons className="mt-3 justify-center" />

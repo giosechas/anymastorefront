@@ -2,9 +2,14 @@ import {useMemo, useState} from 'react';
 import {Link, useLoaderData} from 'react-router';
 import type {Route} from './+types/($locale).pack.$handle';
 import {Image, Money} from '@shopify/hydrogen';
-import {HIDE_PRICES} from '~/lib/config';
+import {HIDE_PRICES, PACK_TRIO_PRICE, PRELAUNCH_CTA} from '~/lib/config';
 import {findAnimaByCollectionHandle, type AnimaKey} from '~/lib/animas';
-import {COLOR_SWATCH_HEX, getColorTag, getColorLabel, getCategoryLabel} from '~/lib/productCopy';
+import {
+  COLOR_SWATCH_HEX,
+  getColorTag,
+  getColorLabel,
+  getCategoryLabel,
+} from '~/lib/productCopy';
 import {getLocaleFromParam} from '~/lib/locale';
 import {useLocale, useT} from '~/lib/i18n';
 import {TRANSLATIONS} from '~/lib/translations';
@@ -18,7 +23,10 @@ const TRITTICO_COPY_KEYS: Partial<
   Record<AnimaKey, {attitudeKey: string; packagingKey: string}>
 > = {
   leopard: {attitudeKey: 'attitudeLeopard', packagingKey: 'packagingLeopard'},
-  candyRosa: {attitudeKey: 'attitudeCandyRosa', packagingKey: 'packagingCandyRosa'},
+  candyRosa: {
+    attitudeKey: 'attitudeCandyRosa',
+    packagingKey: 'packagingCandyRosa',
+  },
   street: {attitudeKey: 'attitudeStreet', packagingKey: 'packagingStreet'},
 };
 
@@ -30,6 +38,17 @@ export const meta: Route.MetaFunction = ({data, params}) => {
     },
   ];
 };
+
+/** The pack price is fixed, so the saving is shown as plain text. */
+function formatMoney(amount: number, currency: string, locale: string): string {
+  return new Intl.NumberFormat(
+    locale === 'IT' ? 'it-IT' : locale === 'ES' ? 'es-ES' : 'en-GB',
+    {
+      style: 'currency',
+      currency,
+    },
+  ).format(amount);
+}
 
 const PACK_CATEGORIES = ['Rossetto', 'Lip Gloss', 'Mascara/Eyeliner'] as const;
 
@@ -194,13 +213,31 @@ export default function Pack() {
 
       <div className="mt-8 border-t border-nero/10 pt-6">
         {!HIDE_PRICES && (
-          <div className="flex items-center justify-between text-sm text-nero">
-            <span className="uppercase tracking-[0.1em]">{t('pack.totalePack')}</span>
-            <Money data={{amount: String(total), currencyCode: currency}} />
-          </div>
+          <>
+            <div className="flex items-center justify-between text-sm text-nero">
+              <span className="uppercase tracking-[0.1em]">
+                {t('pack.totalePack')}
+              </span>
+              <Money
+                data={{
+                  amount: String(PACK_TRIO_PRICE),
+                  currencyCode: currency,
+                }}
+              />
+            </div>
+            {allSelected && total > PACK_TRIO_PRICE && (
+              <p className="mt-1 text-right text-xs text-nero/50">
+                {t(
+                  'pack.risparmi',
+                  formatMoney(total, currency, code),
+                  formatMoney(total - PACK_TRIO_PRICE, currency, code),
+                )}
+              </p>
+            )}
+          </>
         )}
 
-        {!HIDE_PRICES && checkoutHref && allAvailable ? (
+        {!PRELAUNCH_CTA && checkoutHref && allAvailable ? (
           <a
             href={checkoutHref}
             className="mt-6 block w-full border border-nero bg-nero px-8 py-4 text-center text-xs uppercase tracking-[0.2em] text-paper transition-colors hover:bg-transparent hover:text-nero"
