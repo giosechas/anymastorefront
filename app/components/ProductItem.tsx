@@ -221,7 +221,7 @@ export function ProductItem({
         </h4>
       </Link>
       {!HIDE_PRICES && (
-        <small className="mt-1 block text-[10px] text-nero/60 no-underline">
+        <small className="mt-1 block text-right text-[10px] text-nero/40 no-underline">
           <Money data={product.priceRange.minVariantPrice} />
         </small>
       )}
@@ -275,30 +275,6 @@ export function ProductItem({
         )
       ) : null}
 
-      {variant && (
-        <div className="pointer-events-none absolute inset-0 bottom-[4.75rem] flex items-center justify-center bg-nero/0 opacity-0 transition-all duration-200 group-hover:bg-nero/40 group-hover:opacity-100">
-          <div className="pointer-events-auto">
-            <AddToCartButton
-              disabled={!variant.availableForSale && !PRELAUNCH_CTA}
-              onClick={() => open('cart')}
-              lines={[
-                {
-                  merchandiseId: variant.id,
-                  quantity: 1,
-                  selectedVariant: variant,
-                },
-              ]}
-              className="border border-paper bg-paper/0 px-5 py-2 text-[11px] uppercase tracking-[0.15em] text-paper transition-colors hover:bg-paper hover:text-nero disabled:cursor-not-allowed disabled:opacity-50"
-            >
-              {variant.availableForSale
-                ? PRELAUNCH_CTA
-                  ? t('product.soldOut')
-                  : t('product.addToCart')
-                : t('product.soldOut')}
-            </AddToCartButton>
-          </div>
-        </div>
-      )}
     </div>
   );
 }
