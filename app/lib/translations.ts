@@ -364,6 +364,8 @@ export const TRANSLATIONS = {
       bullet2: "Spedizione sempre gratuita su tutto l'ordine.",
       bullet3: 'ANYMA Tote Bag in omaggio con ogni trittico.',
       totalePack: 'Totale Pack',
+      risparmi: (listino: string, risparmio: string) =>
+        `invece di ${listino} · risparmi ${risparmio}`,
       vaiAlPagamento: 'Vai al pagamento',
       attitudeLeopard:
         "Leopard è l'anima di chi occupa il proprio spazio senza chiedere scusa: presenza magnetica, grinta che protegge la sensibilità invece di nasconderla.",
@@ -798,6 +800,8 @@ export const TRANSLATIONS = {
       bullet2: 'Always free shipping on the whole order.',
       bullet3: 'A free ANYMA Tote Bag with every trio.',
       totalePack: 'Pack total',
+      risparmi: (listino: string, risparmio: string) =>
+        `instead of ${listino} · you save ${risparmio}`,
       vaiAlPagamento: 'Go to checkout',
       attitudeLeopard:
         'Leopard is the soul of someone who takes up her own space without apologizing: magnetic presence, grit that protects sensitivity instead of hiding it.',
@@ -1231,6 +1235,8 @@ export const TRANSLATIONS = {
       bullet2: 'Envío siempre gratuito en todo el pedido.',
       bullet3: 'ANYMA Tote Bag de regalo con cada trío.',
       totalePack: 'Total del Pack',
+      risparmi: (listino: string, risparmio: string) =>
+        `en vez de ${listino} · ahorras ${risparmio}`,
       vaiAlPagamento: 'Ir al pago',
       attitudeLeopard:
         'Leopard es el alma de quien ocupa su propio espacio sin pedir disculpas: presencia magnética, garra que protege la sensibilidad en lugar de esconderla.',
