@@ -46,16 +46,19 @@ export async function loader({context}: {context: {env: Env}}) {
       cachedCount = {value: count, ts: Date.now()};
     }
 
-    return data(
-      {count},
-      {headers: {'Cache-Control': 'public, max-age=600'}},
-    );
+    return data({count}, {headers: {'Cache-Control': 'public, max-age=600'}});
   } catch {
     return data({count: null}, {headers: {'Cache-Control': 'no-store'}});
   }
 }
 
-export async function action({request, context}: {request: Request; context: {env: Env}}) {
+export async function action({
+  request,
+  context,
+}: {
+  request: Request;
+  context: {env: Env};
+}) {
   if (request.method !== 'POST') {
     return data({success: false, error: 'method'}, {status: 405});
   }
@@ -132,7 +135,15 @@ export async function action({request, context}: {request: Request; context: {en
   }
 
   try {
-    await processPreorder(apiKey, listId, email, name, true, body.cart);
+    await processPreorder(
+      apiKey,
+      listId,
+      email,
+      name,
+      true,
+      body.cart,
+      new URL(request.url).origin,
+    );
   } catch (err) {
     console.error('[preorder] Klaviyo processing failed', {
       error: err instanceof Error ? err.message : err,

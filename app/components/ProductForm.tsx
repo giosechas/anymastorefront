@@ -148,11 +148,11 @@ export function ProductForm({
             : []
         }
       >
-        {selectedVariant?.availableForSale
-          ? PRELAUNCH_CTA
-            ? t('product.soldOut')
-            : t('product.addToCart')
-          : t('product.soldOut')}
+        {PRELAUNCH_CTA
+          ? t('product.prenotaAggiungi')
+          : selectedVariant?.availableForSale
+            ? t('product.addToCart')
+            : t('product.soldOut')}
       </AddToCartButton>
       <PaymentIcons className="mt-3 justify-center" />
     </div>

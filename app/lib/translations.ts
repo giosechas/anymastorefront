@@ -122,7 +122,8 @@ export const TRANSLATIONS = {
     },
     product: {
       addToCart: 'Aggiungi al carrello',
-      soldOut: 'Voglio essere la prima',
+      soldOut: 'Prenota',
+      prenotaAggiungi: 'Prenota e aggiungi al carrello',
     },
     hero: {
       slides: [
@@ -134,7 +135,7 @@ export const TRANSLATIONS = {
       ],
       discoverAnyme: 'Scopri chi sei',
       shopNow: 'Tu sai chi sei',
-      rotatingCta: ['Scegli i tuoi prodotti', 'Voglio essere la prima'],
+      rotatingCta: ['Prenota il tuo', 'Prenota ora'],
     },
     animaGrid: {
       le6Anyme: 'Che donna ti senti oggi?',
@@ -407,8 +408,8 @@ export const TRANSLATIONS = {
       sortNewest: 'Novità',
     },
     preorder: {
-      ctaButton: 'Voglio essere la prima',
-      panelTitle: 'Voglio essere la prima',
+      ctaButton: 'Prenota e aggiungi al carrello',
+      panelTitle: 'Prenota il tuo prodotto',
       googleButton: 'Continua con Google',
       orDivider: 'oppure',
       nameLabel: 'Nome (opzionale)',
@@ -418,9 +419,10 @@ export const TRANSLATIONS = {
       consentLabel:
         'Voglio ricevere in anteprima novità, accessi riservati e vantaggi dedicati',
       privacyLink: 'Privacy Policy',
-      submitButton: 'Riserva il tuo posto — nessun pagamento adesso',
-      confirmTitle: 'Sei nella lista.',
-      confirmBody: 'Ti scriveremo prima di tutti.',
+      submitButton: 'Conferma la prenotazione — nessun pagamento adesso',
+      confirmTitle: 'Prenotazione registrata.',
+      confirmBody:
+        'Ti arriva per email il tuo carrello. Lo completi appena apriamo i pagamenti.',
       cartNote:
         'Stiamo preparando il primo lotto. Prenota per essere tra le prime.',
       errorRetry: 'Qualcosa non ha funzionato. Riprova.',
@@ -559,7 +561,8 @@ export const TRANSLATIONS = {
     },
     product: {
       addToCart: 'Add to cart',
-      soldOut: 'I want to be first',
+      soldOut: 'Reserve',
+      prenotaAggiungi: 'Reserve and add to cart',
     },
     hero: {
       slides: [
@@ -571,7 +574,7 @@ export const TRANSLATIONS = {
       ],
       discoverAnyme: 'Discover who you are',
       shopNow: 'You know who you are',
-      rotatingCta: ['Choose your products', 'I want to be first'],
+      rotatingCta: ['Reserve yours', 'Reserve now'],
     },
     animaGrid: {
       le6Anyme: 'What woman do you feel like today?',
@@ -843,8 +846,8 @@ export const TRANSLATIONS = {
       sortNewest: 'Newest',
     },
     preorder: {
-      ctaButton: 'I want to be first',
-      panelTitle: 'I want to be first',
+      ctaButton: 'Reserve and add to cart',
+      panelTitle: 'Reserve your product',
       googleButton: 'Continue with Google',
       orDivider: 'or',
       nameLabel: 'Name (optional)',
@@ -855,8 +858,9 @@ export const TRANSLATIONS = {
         'I want to receive exclusive news, early access, and dedicated perks',
       privacyLink: 'Privacy Policy',
       submitButton: 'Reserve your spot — no payment now',
-      confirmTitle: "You're on the list.",
-      confirmBody: "We'll write to you before everyone.",
+      confirmTitle: 'Reservation registered.',
+      confirmBody:
+        'Your cart is on its way by email. Complete it as soon as we open payments.',
       cartNote:
         "We're preparing the first batch. Reserve to be among the first.",
       errorRetry: 'Something went wrong. Please try again.',
@@ -994,7 +998,8 @@ export const TRANSLATIONS = {
     },
     product: {
       addToCart: 'Añadir al carrito',
-      soldOut: 'Quiero ser la primera',
+      soldOut: 'Reservar',
+      prenotaAggiungi: 'Reserva y añade al carrito',
     },
     hero: {
       slides: [
@@ -1006,7 +1011,7 @@ export const TRANSLATIONS = {
       ],
       discoverAnyme: 'Descubre quién eres',
       shopNow: 'Tú sabes quién eres',
-      rotatingCta: ['Elige tus productos', 'Quiero ser la primera'],
+      rotatingCta: ['Reserva el tuyo', 'Reserva ahora'],
     },
     animaGrid: {
       le6Anyme: '¿Qué mujer te sientes hoy?',
@@ -1278,8 +1283,8 @@ export const TRANSLATIONS = {
       sortNewest: 'Novedades',
     },
     preorder: {
-      ctaButton: 'Quiero ser la primera',
-      panelTitle: 'Quiero ser la primera',
+      ctaButton: 'Reserva y añade al carrito',
+      panelTitle: 'Reserva tu producto',
       googleButton: 'Continuar con Google',
       orDivider: 'o',
       nameLabel: 'Nombre (opcional)',
@@ -1290,8 +1295,9 @@ export const TRANSLATIONS = {
         'Quiero recibir novedades, accesos reservados y ventajas dedicadas',
       privacyLink: 'Política de Privacidad',
       submitButton: 'Reserva tu lugar — sin pago por ahora',
-      confirmTitle: 'Estás en la lista.',
-      confirmBody: 'Te escribiremos antes que a nadie.',
+      confirmTitle: 'Reserva registrada.',
+      confirmBody:
+        'Te llega tu carrito por email. Lo completas en cuanto abramos los pagos.',
       cartNote:
         'Estamos preparando el primer lote. Reserva para ser de las primeras.',
       errorRetry: 'Algo salió mal. Inténtalo de nuevo.',

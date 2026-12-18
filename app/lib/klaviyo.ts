@@ -94,6 +94,8 @@ async function subscribeToList(
 }
 
 export interface CartItem {
+  /** Numeric Shopify variant id, for the /cart/<id>:<qty> permalink. */
+  variantId: string;
   title: string;
   variantTitle: string;
   quantity: number;
@@ -104,10 +106,25 @@ export interface CartItem {
   url: string;
 }
 
+/**
+ * Shopify cart permalink. In pre-launch /cart/<id>:<qty> rebuilds her cart and
+ * shows it; once PRELAUNCH_MODE is off the same link goes straight to payment,
+ * so one link works before and after sales open. Append ?discount=CODE to carry
+ * a code.
+ */
+export function buildCartPermalink(origin: string, items: CartItem[]): string {
+  const lines = items
+    .filter((i) => i.variantId)
+    .map((i) => `${i.variantId}:${Math.max(1, i.quantity)}`)
+    .join(',');
+  return lines ? `${origin}/cart/${lines}` : `${origin}/cart`;
+}
+
 async function createPreorderEvent(
   apiKey: string,
   email: string,
   items: CartItem[],
+  cartUrl: string,
 ): Promise<void> {
   const res = await fetch('https://a.klaviyo.com/api/events/', {
     method: 'POST',
@@ -130,6 +147,7 @@ async function createPreorderEvent(
           },
           properties: {
             items: items.map((i) => ({
+              variant_id: i.variantId,
               title: i.title,
               variant: i.variantTitle,
               quantity: i.quantity,
@@ -140,6 +158,7 @@ async function createPreorderEvent(
               url: i.url,
             })),
             item_count: items.reduce((sum, i) => sum + i.quantity, 0),
+            cart_url: cartUrl,
             source: 'prelaunch_website',
           },
         },
@@ -158,6 +177,7 @@ export async function processPreorder(
   name: string | undefined,
   marketingConsent: boolean,
   items: CartItem[],
+  origin: string,
 ): Promise<void> {
   await upsertProfile(apiKey, email, name);
 
@@ -165,5 +185,10 @@ export async function processPreorder(
     await subscribeToList(apiKey, listId, email);
   }
 
-  await createPreorderEvent(apiKey, email, items);
+  await createPreorderEvent(
+    apiKey,
+    email,
+    items,
+    buildCartPermalink(origin, items),
+  );
 }

@@ -14,10 +14,7 @@ interface GoogleGsi {
     client_id: string;
     callback: (response: {credential: string}) => void;
   }): void;
-  renderButton(
-    element: HTMLElement,
-    config: Record<string, unknown>,
-  ): void;
+  renderButton(element: HTMLElement, config: Record<string, unknown>): void;
 }
 
 declare global {
@@ -29,6 +26,8 @@ type PanelState = 'form' | 'submitting' | 'confirmed';
 const SITE_ORIGIN = 'https://anyma-beauty.com';
 
 interface SerializedCartItem {
+  /** Numeric Shopify variant id, for the /cart/<id>:<qty> permalink. */
+  variantId: string;
   title: string;
   variantTitle: string;
   quantity: number;
@@ -50,6 +49,7 @@ function serializeCart(
     const rawImageUrl =
       merch.image?.url || merch.product.featuredImage?.url || '';
     return {
+      variantId: merch.id.split('/').pop() ?? '',
       title: merch.product.title,
       variantTitle: merch.title,
       quantity: Math.max(1, line.quantity),
@@ -62,11 +62,7 @@ function serializeCart(
   });
 }
 
-export function PreorderPanel({
-  cart,
-}: {
-  cart: CartApiQueryFragment | null;
-}) {
+export function PreorderPanel({cart}: {cart: CartApiQueryFragment | null}) {
   const t = useT();
   const {code} = useLocale();
   const {close} = useAside();
@@ -140,7 +136,10 @@ export function PreorderPanel({
             setError(t('preorder.consentRequired'));
             return;
           }
-          void submit({googleIdToken: response.credential, marketingConsent: true});
+          void submit({
+            googleIdToken: response.credential,
+            marketingConsent: true,
+          });
         },
       });
       if (container) {
@@ -188,9 +187,7 @@ export function PreorderPanel({
         >
           {t('preorder.confirmTitle')}
         </h2>
-        <p className="mt-2 text-sm text-nero/60">
-          {t('preorder.confirmBody')}
-        </p>
+        <p className="mt-2 text-sm text-nero/60">{t('preorder.confirmBody')}</p>
         <button
           type="button"
           onClick={close}
@@ -206,9 +203,7 @@ export function PreorderPanel({
     return (
       <div className="flex flex-1 flex-col items-center justify-center px-6 py-12">
         <div className="h-8 w-8 animate-spin rounded-full border-2 border-nero/15 border-t-nero" />
-        <p className="mt-4 text-xs text-nero/60">
-          {t('preorder.submitting')}
-        </p>
+        <p className="mt-4 text-xs text-nero/60">{t('preorder.submitting')}</p>
       </div>
     );
   }
@@ -220,7 +215,10 @@ export function PreorderPanel({
       </p>
 
       {error && (
-        <p className="mb-4 rounded-md bg-red-50 px-3 py-2 text-xs text-red-700" role="alert">
+        <p
+          className="mb-4 rounded-md bg-red-50 px-3 py-2 text-xs text-red-700"
+          role="alert"
+        >
           {error}
         </p>
       )}
@@ -290,9 +288,7 @@ export function PreorderPanel({
             }}
             className="mt-0.5 h-4 w-4 shrink-0 rounded border-nero/15 accent-gold"
           />
-          <span className="leading-relaxed">
-            {t('preorder.consentLabel')}
-          </span>
+          <span className="leading-relaxed">{t('preorder.consentLabel')}</span>
         </label>
 
         {/* Honeypot */}
