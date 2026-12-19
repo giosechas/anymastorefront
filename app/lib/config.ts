@@ -14,6 +14,9 @@ export const HIDE_PRICES = false;
  */
 export const PRELAUNCH_CTA = true;
 
+/** Launch discount code, shown in the cart and carried in the email link. */
+export const DISCOUNT_CODE = 'PRENOTA15';
+
 /**
  * Composable trio pack: one fixed price, whatever three products are picked.
  * Below the sum of the three (24,90 + 27,90 + 29,90 = 82,70), so the pack
