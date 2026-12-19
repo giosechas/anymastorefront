@@ -1,6 +1,6 @@
 import {useEffect, useState} from 'react';
 import {Link} from 'react-router';
-import {Image, Money} from '@shopify/hydrogen';
+import {Image} from '@shopify/hydrogen';
 import type {
   ProductItemFragment,
   CollectionItemFragment,
@@ -18,6 +18,7 @@ import {getGlossModelPhotos} from '~/lib/glossModelPhoto';
 import {getColorTag, getCatalogTitle} from '~/lib/productCopy';
 import {useLocale, useT, useDict} from '~/lib/i18n';
 import {HIDE_PRICES, PRELAUNCH_CTA} from '~/lib/config';
+import {Money} from '~/components/Money';
 
 const IMAGE_ROTATE_MS = 3000;
 
@@ -274,7 +275,6 @@ export function ProductItem({
           )
         )
       ) : null}
-
     </div>
   );
 }
