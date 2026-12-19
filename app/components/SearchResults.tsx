@@ -1,8 +1,9 @@
 import {Link} from 'react-router';
-import {Image, Money, Pagination} from '@shopify/hydrogen';
+import {Image, Pagination} from '@shopify/hydrogen';
 import {urlWithTrackingParams, type RegularSearchReturn} from '~/lib/search';
 import {useLocale, useT} from '~/lib/i18n';
 import {HIDE_PRICES} from '~/lib/config';
+import {Money} from '~/components/Money';
 
 type SearchItems = RegularSearchReturn['result']['items'];
 type PartialSearchResult<ItemType extends keyof SearchItems> = Pick<
@@ -142,13 +143,21 @@ function SearchResultsProducts({
             <>
               <div className="search-results-pagination">
                 <PreviousLink>
-                  {isLoading ? t('search.caricamento') : <span>{t('search.precedenti')}</span>}
+                  {isLoading ? (
+                    t('search.caricamento')
+                  ) : (
+                    <span>{t('search.precedenti')}</span>
+                  )}
                 </PreviousLink>
               </div>
               <div className="search-results-grid">{ItemsMarkup}</div>
               <div className="search-results-pagination">
                 <NextLink>
-                  {isLoading ? t('search.caricamento') : <span>{t('search.altriProdotti')}</span>}
+                  {isLoading ? (
+                    t('search.caricamento')
+                  ) : (
+                    <span>{t('search.altriProdotti')}</span>
+                  )}
                 </NextLink>
               </div>
             </>

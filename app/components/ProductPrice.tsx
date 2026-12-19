@@ -1,7 +1,7 @@
-import {Money} from '@shopify/hydrogen';
 import type {MoneyV2} from '@shopify/hydrogen/storefront-api-types';
 import {HIDE_PRICES} from '~/lib/config';
 import {useT} from '~/lib/i18n';
+import {Money} from '~/components/Money';
 
 export function ProductPrice({
   price,

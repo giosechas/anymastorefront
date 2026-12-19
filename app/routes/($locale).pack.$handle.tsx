@@ -1,7 +1,7 @@
 import {useMemo, useState} from 'react';
 import {Link, useLoaderData} from 'react-router';
 import type {Route} from './+types/($locale).pack.$handle';
-import {Image, Money} from '@shopify/hydrogen';
+import {Image} from '@shopify/hydrogen';
 import {HIDE_PRICES, PACK_TRIO_PRICE, PRELAUNCH_CTA} from '~/lib/config';
 import {findAnimaByCollectionHandle, type AnimaKey} from '~/lib/animas';
 import {
@@ -13,6 +13,7 @@ import {
 import {getLocaleFromParam} from '~/lib/locale';
 import {useLocale, useT} from '~/lib/i18n';
 import {TRANSLATIONS} from '~/lib/translations';
+import {Money} from '~/components/Money';
 
 /**
  * Condensed from copy-kit-anyma.md — only the 3 pre-launch trittici
