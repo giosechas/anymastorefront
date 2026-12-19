@@ -20,28 +20,43 @@ export function DiscountNudge({
   );
   if (alreadyApplied) return null;
 
-  async function copy() {
+  /**
+   * Synchronous first, on purpose. navigator.clipboard.writeText can sit
+   * unresolved while the browser asks the person for clipboard permission,
+   * and awaiting it would hold back the "Copiato" feedback — the button would
+   * look dead. execCommand runs inside the click gesture with no prompt, and
+   * the modern API follows without being awaited.
+   */
+  function copy() {
+    let done = false;
+
     try {
-      await navigator.clipboard.writeText(DISCOUNT_CODE);
-    } catch {
-      // Safari in a non-secure context, or permission denied: select it so
-      // the person can copy by hand rather than being left with nothing.
       const area = document.createElement('textarea');
       area.value = DISCOUNT_CODE;
       area.setAttribute('readonly', '');
       area.style.position = 'fixed';
+      area.style.top = '0';
       area.style.opacity = '0';
       document.body.appendChild(area);
       area.select();
-      try {
-        document.execCommand('copy');
-      } catch {
-        /* nothing else to try */
-      }
+      area.setSelectionRange(0, DISCOUNT_CODE.length);
+      done = document.execCommand('copy');
       document.body.removeChild(area);
+    } catch {
+      /* fall through to the async API */
     }
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 2500);
+
+    try {
+      void navigator.clipboard?.writeText(DISCOUNT_CODE).catch(() => {});
+      done = true;
+    } catch {
+      /* nothing else to try */
+    }
+
+    if (done) {
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2500);
+    }
   }
 
   return (
@@ -57,7 +72,10 @@ export function DiscountNudge({
       >
         {copied ? t('cart.scontoCopiato') : DISCOUNT_CODE}
       </button>
-      <p className="mt-2 text-[11px] leading-relaxed text-nero/60">
+      <p
+        className="mt-2 text-[11px] leading-relaxed text-nero/60"
+        aria-live="polite"
+      >
         {t('cart.scontoIstruzione')}
       </p>
     </div>
