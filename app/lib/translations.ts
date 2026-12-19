@@ -270,6 +270,11 @@ export const TRANSLATIONS = {
       removeGiftCard: (last: string) =>
         `Rimuovi la carta regalo che termina in ${last}`,
       shippingNote: 'Spedizione calcolata al checkout',
+      scontoTitolo: 'Il tuo 15%',
+      scontoCopiato: 'Copiato',
+      scontoCopiaAria: 'Copia il codice sconto',
+      scontoIstruzione:
+        'Tocca il codice per copiarlo, poi incollalo nel campo “Codice sconto”.',
       freeShipping: 'Spedizione gratuita',
       secureCheckout: 'Checkout sicuro e crittografato',
       freeReturns: 'Reso gratuito entro 14 giorni',
@@ -708,6 +713,11 @@ export const TRANSLATIONS = {
       applyGiftCardCode: 'Apply gift card code',
       removeGiftCard: (last: string) => `Remove gift card ending in ${last}`,
       shippingNote: 'Shipping calculated at checkout',
+      scontoTitolo: 'Your 15%',
+      scontoCopiato: 'Copied',
+      scontoCopiaAria: 'Copy the discount code',
+      scontoIstruzione:
+        'Tap the code to copy it, then paste it into the “Discount code” field.',
       freeShipping: 'Free shipping',
       secureCheckout: 'Secure, encrypted checkout',
       freeReturns: 'Free returns within 14 days',
@@ -1146,6 +1156,11 @@ export const TRANSLATIONS = {
       removeGiftCard: (last: string) =>
         `Quitar la tarjeta de regalo que termina en ${last}`,
       shippingNote: 'Envío calculado en el pago',
+      scontoTitolo: 'Tu 15%',
+      scontoCopiato: 'Copiado',
+      scontoCopiaAria: 'Copiar el código de descuento',
+      scontoIstruzione:
+        'Toca el código para copiarlo y pégalo en el campo «Código de descuento».',
       freeShipping: 'Envío gratuito',
       secureCheckout: 'Pago seguro y encriptado',
       freeReturns: 'Devolución gratuita en 14 días',

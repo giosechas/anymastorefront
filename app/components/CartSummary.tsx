@@ -8,6 +8,7 @@ import {useFetcher} from 'react-router';
 import {useT} from '~/lib/i18n';
 import {useAside} from './Aside';
 import {PaymentIcons} from './PaymentIcons';
+import {DiscountNudge} from './DiscountNudge';
 import {Money} from '~/components/Money';
 
 type CartSummaryProps = {
@@ -59,6 +60,8 @@ export function CartSummary({cart, layout}: CartSummaryProps) {
           )}
 
           <p className="text-xs text-nero/40">{t('cart.shippingNote')}</p>
+
+          <DiscountNudge discountCodes={cart?.discountCodes} />
 
           <CartDiscounts
             discountCodes={cart?.discountCodes}
