@@ -1,53 +1,48 @@
-const ICONS: {name: string; viewBox: string; path: string}[] = [
-  {
-    name: 'Visa',
-    viewBox: '0 0 38 24',
-    path: 'M35 0H3C1.3 0 0 1.3 0 3v18c0 1.7 1.4 3 3 3h32c1.7 0 3-1.3 3-3V3c0-1.7-1.4-3-3-3zm-1 21H4V3h30v18zM9.8 16.3l1.6-9.8h2l-1.6 9.8h-2zm8.2-9.9l-1.9 6.7-.8-1.2-.2-.9-.6-3.1c-.1-.5-.5-.6-1-.6H10.9l-.1.3s1.1.2 2.4.9l1.8 6.8h2.1l3.2-9h-2.3v.1zm5.8 9.9l-1.3-4.7-.4 2.2-.4 2.5H20l2.7-9.8h1.8l2.5 9.8h-1.8l-1.4-5.6v5.6zm6.7-7.5c0-.7-.7-1.2-1.7-1.2-.9 0-1.6.2-2.2.7l.3-1.7c.7-.3 1.4-.4 2.1-.4 1.8 0 3 .9 3 2.2 0 2.8-3.9 2.4-3.9 3.6 0 .4.4.7 1.1.7.7 0 1.5-.3 2-.6l-.3 1.6c-.6.2-1.3.4-1.9.4-1.8 0-3-.8-3-2.2 0-3 3.9-2.5 3.9-3.6.3.2.6.5.6.5z',
-  },
-  {
-    name: 'Mastercard',
-    viewBox: '0 0 38 24',
-    path: 'M35 0H3C1.3 0 0 1.3 0 3v18c0 1.7 1.4 3 3 3h32c1.7 0 3-1.3 3-3V3c0-1.7-1.4-3-3-3zM19 19.5a7.5 7.5 0 01-4.8-1.7 7.5 7.5 0 000-11.6A7.5 7.5 0 0119 4.5a7.5 7.5 0 014.8 1.7 7.5 7.5 0 010 11.6 7.5 7.5 0 01-4.8 1.7z',
-  },
-  {
-    name: 'Amex',
-    viewBox: '0 0 38 24',
-    path: 'M35 0H3C1.3 0 0 1.3 0 3v18c0 1.7 1.4 3 3 3h32c1.7 0 3-1.3 3-3V3c0-1.7-1.4-3-3-3zm-2 12l1.5 2H32l-1-1.5-1 1.5h-2.5l1.5-2-1.5-2H31l1 1.5 1-1.5h2.5L34 12zM5 10h4l1 2 1-2h4v4H5v-4z',
-  },
-  {
-    name: 'Apple Pay',
-    viewBox: '0 0 38 24',
-    path: 'M35 0H3C1.3 0 0 1.3 0 3v18c0 1.7 1.4 3 3 3h32c1.7 0 3-1.3 3-3V3c0-1.7-1.4-3-3-3zM14.5 15.2c-.6 1-1.3 1.8-2.3 1.8-1 0-1.3-.6-2.5-.6-1.1 0-1.5.6-2.4.7-1 0-1.6-.9-2.3-1.9C3.8 13.5 3 11 3 8.8c0-3 2-4.5 3.8-4.5 1 0 1.9.7 2.5.7.6 0 1.7-.7 2.9-.6.5 0 1.8.2 2.6 1.4-2.2 1.3-1.8 4.5.5 5.5-.4 1.1-1 2.2-1.7 2.9l.9 1zm7.4-.2V7h3.9c2.1 0 3.5 1.4 3.5 3.5s-1.5 3.5-3.6 3.5h-2.5v1h-1.3v0z',
-  },
-  {
-    name: 'Google Pay',
-    viewBox: '0 0 38 24',
-    path: 'M35 0H3C1.3 0 0 1.3 0 3v18c0 1.7 1.4 3 3 3h32c1.7 0 3-1.3 3-3V3c0-1.7-1.4-3-3-3zM19.3 15.7l-1.8-2.8h-1.4v2.8H14V8h3.8c2 0 3 1.1 3 2.5 0 1-.5 1.9-1.5 2.3l2 2.9h-2zm5.4-5.7c-1.2 0-2 .9-2 2s.8 2 2 2 2-.9 2-2-.8-2-2-2z',
-  },
-  {
-    name: 'PayPal',
-    viewBox: '0 0 38 24',
-    path: 'M35 0H3C1.3 0 0 1.3 0 3v18c0 1.7 1.4 3 3 3h32c1.7 0 3-1.3 3-3V3c0-1.7-1.4-3-3-3zm-6.8 9.5c-.2 1.4-1.2 1.4-2.2 1.4h-.5l.4-2.5h.3c.7 0 1.3 0 1.6.2.2.1.3.4.4.9zm-.5-3.3H23l-2 12.6h2.7l.6-3.5h1.4c2.3 0 3.7-1.1 4-3.3.6-2.8-1.3-3.8-3.7-3.8h1.7zm-13.2 0h-4.7l-2 12.6h2.7l.5-3.2h1.2c2.3 0 3.8-1.1 4.2-3.3.5-2.8-1-3.6-1.9-3.6v-2.5zm1.2 5.3c-.2 1.4-1.2 1.4-2.2 1.4h-.5l.4-2.5h.3c.7 0 1.3 0 1.6.2.3.1.4.4.4.9z',
-  },
-];
+import {PAYPAL_MARK_URL} from '~/lib/config';
+import {useT} from '~/lib/i18n';
 
+/**
+ * The payment methods the checkout can actually take.
+ *
+ * This used to be a row of hand-drawn card logos (Visa, Mastercard, Amex,
+ * Apple Pay, Google Pay). They rendered as unreadable grey blobs, but the
+ * real problem was that they promised five methods the checkout refuses:
+ * someone who trusts the row and reaches checkout finds nothing to pay with.
+ *
+ * PayPal's mark is shown when PAYPAL_MARK_URL points at the official asset
+ * uploaded to Shopify Files; the other two methods are named in words, since
+ * a bank transfer and collection in store have no logo. Add card marks back —
+ * using each network's official asset, never a redrawn path — once Shopify
+ * Payments is approved.
+ */
 export function PaymentIcons({className = ''}: {className?: string}) {
+  const t = useT();
+  const words = [t('payments.bonifico'), t('payments.ritiro')];
+
   return (
     <div
-      className={`flex flex-wrap items-center gap-2 ${className}`}
-      role="img"
-      aria-label="Visa, Mastercard, Amex, Apple Pay, Google Pay, PayPal"
+      className={`flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-[11px] tracking-[0.08em] text-paper/50 ${className}`}
     >
-      {ICONS.map((icon) => (
-        <svg
-          key={icon.name}
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox={icon.viewBox}
-          className="h-6 w-auto opacity-40"
-          aria-hidden="true"
-        >
-          <path fill="currentColor" d={icon.path} />
-        </svg>
+      <span className="uppercase tracking-[0.18em] text-paper/40">
+        {t('payments.etichetta')}
+      </span>
+
+      {PAYPAL_MARK_URL ? (
+        <img
+          src={PAYPAL_MARK_URL}
+          alt={t('payments.paypal')}
+          loading="lazy"
+          className="h-5 w-auto opacity-80"
+        />
+      ) : (
+        <span>{t('payments.paypal')}</span>
+      )}
+
+      {words.map((word) => (
+        <span key={word} className="flex items-center gap-3">
+          <span aria-hidden="true">·</span>
+          {word}
+        </span>
       ))}
     </div>
   );
