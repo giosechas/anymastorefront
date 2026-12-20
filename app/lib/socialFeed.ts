@@ -45,5 +45,8 @@ export function mergeSocialFeed(
       new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime(),
   );
 
-  return merged.slice(0, limit);
+  // A card with no thumbnail renders as a black tile with a logo on it, which
+  // reads as a broken image rather than as a post. Better to show one fewer
+  // card — and, when none has an image, no grid at all.
+  return merged.filter((post) => post.imageUrl).slice(0, limit);
 }

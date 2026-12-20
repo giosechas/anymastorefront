@@ -1,13 +1,18 @@
 /**
- * TikTok feed via Shopify metaobjects (type "social_video") + oEmbed thumbnails.
+ * TikTok feed via Shopify metaobjects (type "social_video").
  *
  * Videos are added manually in Shopify admin as metaobject entries with fields:
  *   - url: the TikTok video URL
  *   - published_at: date/time for sorting
  *   - title: optional description
+ *   - cover: an image uploaded in Shopify, used as the thumbnail
  *
- * Thumbnails come from TikTok's public oEmbed endpoint and are cached ~60 min
- * because the image URLs expire.
+ * The cover is the reliable source. TikTok's public oEmbed endpoint used to
+ * return a thumbnail_url, but as of December 2026 its response carries only
+ * version/type/width/height/html/provider/embed fields — no thumbnail, title
+ * or author. It is still called as a fallback in case that changes, and its
+ * results are cached ~60 min because those image URLs expire, but a video
+ * without a cover uploaded in Shopify will have no image.
  *
  * Server-side only: called from route loaders.
  */
@@ -63,17 +68,24 @@ export async function getTikTokPosts(
       url: string;
       publishedAt: string;
       title: string;
+      cover: string;
     }> = [];
 
     for (const node of metaobjects.nodes) {
-      const fields = node.fields as Array<{key: string; value: string | null}>;
+      const fields = node.fields as Array<{
+        key: string;
+        value: string | null;
+        reference?: {image?: {url?: string | null} | null} | null;
+      }>;
       const urlField = fields.find((f) => f.key === 'url')?.value;
       const publishedAt =
         fields.find((f) => f.key === 'published_at')?.value ?? '';
       const title = fields.find((f) => f.key === 'title')?.value ?? '';
+      const cover =
+        fields.find((f) => f.key === 'cover')?.reference?.image?.url ?? '';
 
       if (urlField) {
-        entries.push({id: node.id, url: urlField, publishedAt, title});
+        entries.push({id: node.id, url: urlField, publishedAt, title, cover});
       }
     }
 
@@ -84,7 +96,7 @@ export async function getTikTokPosts(
 
     const posts = await Promise.all(
       entries.map(async (entry): Promise<TikTokPost> => {
-        const imageUrl = await fetchOEmbedThumbnail(entry.url);
+        const imageUrl = entry.cover || (await fetchOEmbedThumbnail(entry.url));
         return {
           id: entry.id,
           permalink: entry.url,
@@ -111,6 +123,13 @@ const SOCIAL_VIDEOS_QUERY = `#graphql
         fields {
           key
           value
+          reference {
+            ... on MediaImage {
+              image {
+                url
+              }
+            }
+          }
         }
       }
     }

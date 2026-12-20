@@ -26,6 +26,19 @@ export const DISCOUNT_CODE = 'PRENOTA15';
 export const PACK_TRIO_PRICE = 69.9;
 
 /**
+ * PayPal's official mark, as uploaded to Shopify Files (Contenuto > File).
+ *
+ * It must be PayPal's own asset from their logo centre, never a redrawn one:
+ * the footer's old hand-built SVG card logos are exactly what rendered as
+ * unreadable grey blobs. Leave this empty and the footer names the payment
+ * methods in words instead, which is correct but plainer.
+ *
+ * Any Shopify Files URL works without a CSP change — cdn.shopify.com is
+ * already allowed in entry.server.tsx.
+ */
+export const PAYPAL_MARK_URL = '';
+
+/**
  * Read from env var PRELAUNCH_MODE ("true"/"false").
  * Defaults to TRUE when unset so pre-launch is the safe default.
  */

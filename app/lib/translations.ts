@@ -27,6 +27,12 @@ export const TRANSLATIONS = {
       lavoraConNoi: 'Lavora con noi',
       rightsReserved: 'Tutti i diritti riservati',
     },
+    payments: {
+      etichetta: 'Pagamenti',
+      paypal: 'PayPal',
+      bonifico: 'Bonifico istantaneo',
+      ritiro: 'Ritiro in sede',
+    },
     support: {
       close: 'Chiudi',
       trackOrder: 'Monitora il tuo ordine',
@@ -275,6 +281,8 @@ export const TRANSLATIONS = {
       scontoCopiaAria: 'Copia il codice sconto',
       scontoIstruzione:
         'Tocca il codice per copiarlo, poi incollalo nel campo “Codice sconto”.',
+      scontoManuale:
+        'Tieni premuto il codice per copiarlo, poi incollalo qui sotto.',
       freeShipping: 'Spedizione gratuita',
       secureCheckout: 'Checkout sicuro e crittografato',
       freeReturns: 'Reso gratuito entro 14 giorni',
@@ -470,6 +478,12 @@ export const TRANSLATIONS = {
       areaLegale: 'Legal',
       lavoraConNoi: 'Work with us',
       rightsReserved: 'All rights reserved',
+    },
+    payments: {
+      etichetta: 'Payments',
+      paypal: 'PayPal',
+      bonifico: 'Instant bank transfer',
+      ritiro: 'Collection in store',
     },
     support: {
       close: 'Close',
@@ -718,6 +732,7 @@ export const TRANSLATIONS = {
       scontoCopiaAria: 'Copy the discount code',
       scontoIstruzione:
         'Tap the code to copy it, then paste it into the “Discount code” field.',
+      scontoManuale: 'Press and hold the code to copy it, then paste it below.',
       freeShipping: 'Free shipping',
       secureCheckout: 'Secure, encrypted checkout',
       freeReturns: 'Free returns within 14 days',
@@ -912,6 +927,12 @@ export const TRANSLATIONS = {
       areaLegale: 'Legal',
       lavoraConNoi: 'Trabaja con nosotros',
       rightsReserved: 'Todos los derechos reservados',
+    },
+    payments: {
+      etichetta: 'Pagos',
+      paypal: 'PayPal',
+      bonifico: 'Transferencia instantánea',
+      ritiro: 'Recogida en tienda',
     },
     support: {
       close: 'Cerrar',
@@ -1161,6 +1182,8 @@ export const TRANSLATIONS = {
       scontoCopiaAria: 'Copiar el código de descuento',
       scontoIstruzione:
         'Toca el código para copiarlo y pégalo en el campo «Código de descuento».',
+      scontoManuale:
+        'Mantén pulsado el código para copiarlo y pégalo aquí debajo.',
       freeShipping: 'Envío gratuito',
       secureCheckout: 'Pago seguro y encriptado',
       freeReturns: 'Devolución gratuita en 14 días',
