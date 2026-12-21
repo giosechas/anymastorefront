@@ -2,7 +2,12 @@ import {useMemo, useState} from 'react';
 import {Link, useLoaderData} from 'react-router';
 import type {Route} from './+types/($locale).pack.$handle';
 import {Image} from '@shopify/hydrogen';
-import {HIDE_PRICES, PACK_TRIO_PRICE, PRELAUNCH_CTA} from '~/lib/config';
+import {
+  HIDE_PRICES,
+  PACK_DISCOUNT_CODE,
+  PACK_TRIO_PRICE,
+  PRELAUNCH_CTA,
+} from '~/lib/config';
 import {findAnimaByCollectionHandle, type AnimaKey} from '~/lib/animas';
 import {
   COLOR_SWATCH_HEX,
@@ -120,7 +125,9 @@ export default function Pack() {
       .filter(Boolean)
       .map((gid) => `${gid!.split('/').pop()}:1`)
       .join(',');
-    return href(`/cart/${lines}`);
+    // Without the code the checkout bills the sum of the three products
+    // (82,70) instead of the pack price this page shows.
+    return `${href(`/cart/${lines}`)}?discount=${PACK_DISCOUNT_CODE}`;
   }, [selectedProducts, allSelected, href]);
 
   return (

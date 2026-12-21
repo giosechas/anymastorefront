@@ -26,6 +26,22 @@ export const DISCOUNT_CODE = 'PRENOTA15';
 export const PACK_TRIO_PRICE = 69.9;
 
 /**
+ * Shopify discount that makes the pack cost PACK_TRIO_PRICE at checkout.
+ *
+ * The pack takes one product from each of the three categories, and every
+ * product in a category shares one price (gloss 24,90 · rossetto 29,90 ·
+ * mascara 27,90), so the trio always sums to 82,70 and the gap to 69,90 is
+ * always 12,80. The Shopify code is therefore a fixed 12,80 off the order,
+ * with a minimum purchase of 82,70 so it cannot be used on a smaller cart.
+ *
+ * The pack link must carry it: without the code the checkout charges the
+ * full 82,70 and the customer pays 12,80 more than the page promised.
+ *
+ * If any price changes, the 12,80 in Shopify has to change with it.
+ */
+export const PACK_DISCOUNT_CODE = 'PACKTRIO';
+
+/**
  * PayPal's official mark, as uploaded to Shopify Files (Contenuto > File).
  *
  * It must be PayPal's own asset from their logo centre, never a redrawn one:
