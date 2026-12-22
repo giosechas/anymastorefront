@@ -14,8 +14,19 @@ export const HIDE_PRICES = false;
  */
 export const PRELAUNCH_CTA = true;
 
-/** Launch discount code, shown in the cart and carried in the email link. */
-export const DISCOUNT_CODE = 'PRENOTA15';
+/**
+ * Discount code shown in the cart and carried in the reservation email link.
+ *
+ * Renamed from PRENOTA15 to NATALE15 on 22/12/2026. Three places have to
+ * agree or the code silently fails at checkout: this constant, the Shopify
+ * discount, and the link in the Klaviyo email. Change them in that order —
+ * deploy first, delete the old Shopify code last — otherwise the cart shows
+ * a code the checkout rejects.
+ *
+ * Emails already in people's inboxes keep the old code in their link, so the
+ * old Shopify discount is worth leaving alive until those stop being opened.
+ */
+export const DISCOUNT_CODE = 'NATALE15';
 
 /**
  * Composable trio pack: one fixed price, whatever three products are picked.
