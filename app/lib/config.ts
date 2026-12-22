@@ -42,6 +42,22 @@ export const PACK_TRIO_PRICE = 69.9;
 export const PACK_DISCOUNT_CODE = 'PACKTRIO';
 
 /**
+ * Active payment methods, in display order.
+ *
+ * Every surface that lists payment methods (footer, cart, PDP, contatti)
+ * reads from this array so they can never go out of sync.  Each key maps
+ * to a translated label in translations.ts → payments.<key>.
+ */
+export const PAYMENT_METHODS = [
+  'carta',
+  'paypal',
+  'applePay',
+  'klarna',
+] as const;
+
+export type PaymentMethodKey = (typeof PAYMENT_METHODS)[number];
+
+/**
  * PayPal's official mark, as uploaded to Shopify Files (Contenuto > File).
  *
  * It must be PayPal's own asset from their logo centre, never a redrawn one:

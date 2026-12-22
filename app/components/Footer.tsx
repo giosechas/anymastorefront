@@ -51,6 +51,21 @@ export function Footer({
                 >
                   {t('footer.privacyPolicy')}
                 </Link>
+                <FooterDot />
+                <Link
+                  to="/legale/contatti"
+                  className="text-xs uppercase tracking-[0.15em] text-nero/60 transition-colors hover:text-nero"
+                >
+                  {t('footer.contatti')}
+                </Link>
+                <FooterDot />
+                <button
+                  type="button"
+                  onClick={openCookiePreferences}
+                  className="text-xs uppercase tracking-[0.15em] text-nero/60 transition-colors hover:text-nero"
+                >
+                  {t('footer.preferenzeCookie')}
+                </button>
                 {footer?.menu && header.shop.primaryDomain?.url && (
                   <>
                     <FooterDot />
@@ -291,7 +306,7 @@ function LegalMenu() {
                 }}
                 className="text-left text-xs uppercase tracking-[0.05em] text-paper/70 transition-colors hover:text-fuchsia"
               >
-                Preferenze cookie
+                {t('footer.preferenzeCookie')}
               </button>
             </li>
           </ul>

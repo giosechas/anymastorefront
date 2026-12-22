@@ -1,6 +1,10 @@
-import {useLoaderData} from 'react-router';
+import {redirect, useLoaderData} from 'react-router';
 import type {Route} from './+types/($locale).pages.$handle';
 import {redirectIfHandleIsLocalized} from '~/lib/redirect';
+
+const PAGE_REDIRECTS: Record<string, string> = {
+  contact: '/legale/contatti',
+};
 
 export const meta: Route.MetaFunction = ({data}) => {
   return [{title: `Anyma Beauty | ${data?.page.title ?? ''}`}];
@@ -23,6 +27,11 @@ export async function loader(args: Route.LoaderArgs) {
 async function loadCriticalData({context, request, params}: Route.LoaderArgs) {
   if (!params.handle) {
     throw new Error('Missing page handle');
+  }
+
+  const dest = PAGE_REDIRECTS[params.handle];
+  if (dest) {
+    throw redirect(dest, 301);
   }
 
   const [{page}] = await Promise.all([

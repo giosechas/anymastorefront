@@ -22,16 +22,19 @@ export const TRANSLATIONS = {
       rivelaChiSei: 'Rivela chi sei',
       laNostraStoria: 'La Nostra Storia',
       privacyPolicy: 'Privacy Policy',
+      contatti: 'Contatti',
       scopriIlBlog: 'Scopri il nostro blog',
       areaLegale: 'Area Legale',
+      preferenzeCookie: 'Preferenze cookie',
       lavoraConNoi: 'Lavora con noi',
       rightsReserved: 'Tutti i diritti riservati',
     },
     payments: {
       etichetta: 'Pagamenti',
+      carta: 'Carta di credito',
       paypal: 'PayPal',
-      bonifico: 'Bonifico istantaneo',
-      ritiro: 'Ritiro in sede',
+      applePay: 'Apple Pay',
+      klarna: 'Klarna',
     },
     support: {
       close: 'Chiudi',
@@ -56,7 +59,12 @@ export const TRANSLATIONS = {
       privacyPolicy: 'Privacy Policy',
       bodyEnd: 'per maggiori informazioni.',
       reject: 'Rifiuta',
+      customize: 'Personalizza',
       acceptAll: 'Accetta tutto',
+      technicalNote: 'I cookie tecnici sono sempre attivi perché necessari al funzionamento del sito.',
+      analytics: 'Statistica',
+      marketing: 'Marketing',
+      saveChoices: 'Salva le mie scelte',
     },
     login: {
       accedi: 'Accedi',
@@ -128,8 +136,8 @@ export const TRANSLATIONS = {
     },
     product: {
       addToCart: 'Aggiungi al carrello',
-      soldOut: 'Prenota',
-      prenotaAggiungi: 'Prenota e aggiungi al carrello',
+      soldOut: 'Acquista ora',
+      prenotaAggiungi: 'Aggiungi al carrello',
     },
     hero: {
       slides: [
@@ -141,7 +149,7 @@ export const TRANSLATIONS = {
       ],
       discoverAnyme: 'Scopri chi sei',
       shopNow: 'Tu sai chi sei',
-      rotatingCta: ['Prenota il tuo', 'Prenota ora'],
+      rotatingCta: ['Acquista il tuo', 'Acquista ora'],
     },
     animaGrid: {
       le6Anyme: 'Che donna ti senti oggi?',
@@ -421,8 +429,8 @@ export const TRANSLATIONS = {
       sortNewest: 'Novità',
     },
     preorder: {
-      ctaButton: 'Prenota e aggiungi al carrello',
-      panelTitle: 'Prenota il tuo prodotto',
+      ctaButton: 'Aggiungi al carrello',
+      panelTitle: 'Acquista il tuo prodotto',
       googleButton: 'Continua con Google',
       orDivider: 'oppure',
       nameLabel: 'Nome (opzionale)',
@@ -432,16 +440,16 @@ export const TRANSLATIONS = {
       consentLabel:
         'Voglio ricevere in anteprima novità, accessi riservati e vantaggi dedicati',
       privacyLink: 'Privacy Policy',
-      submitButton: 'Conferma la prenotazione — nessun pagamento adesso',
-      confirmTitle: 'Prenotazione registrata.',
+      submitButton: "Conferma l'ordine — nessun pagamento adesso",
+      confirmTitle: 'Ordine registrato.',
       confirmBody:
         'Ti arriva per email il tuo carrello. Lo completi appena apriamo i pagamenti.',
       cartNote:
-        'Stiamo preparando il primo lotto. Prenota per essere tra le prime.',
+        'Stiamo preparando il primo lotto. Acquista per essere tra le prime.',
       errorRetry: 'Qualcosa non ha funzionato. Riprova.',
       consentRequired:
         'Per procedere, accetta di ricevere le nostre comunicazioni.',
-      submitting: 'Prenotazione in corso…',
+      submitting: 'Elaborazione in corso…',
     },
     prossimamente: {
       metaTitle: 'Anyma Beauty | Prossimamente',
@@ -474,16 +482,19 @@ export const TRANSLATIONS = {
       rivelaChiSei: 'Reveal who you are',
       laNostraStoria: 'Our Story',
       privacyPolicy: 'Privacy Policy',
+      contatti: 'Contact',
       scopriIlBlog: 'Discover our blog',
       areaLegale: 'Legal',
+      preferenzeCookie: 'Cookie preferences',
       lavoraConNoi: 'Work with us',
       rightsReserved: 'All rights reserved',
     },
     payments: {
       etichetta: 'Payments',
+      carta: 'Credit card',
       paypal: 'PayPal',
-      bonifico: 'Instant bank transfer',
-      ritiro: 'Collection in store',
+      applePay: 'Apple Pay',
+      klarna: 'Klarna',
     },
     support: {
       close: 'Close',
@@ -508,7 +519,12 @@ export const TRANSLATIONS = {
       privacyPolicy: 'Privacy Policy',
       bodyEnd: 'for more information.',
       reject: 'Reject',
+      customize: 'Customize',
       acceptAll: 'Accept all',
+      technicalNote: 'Technical cookies are always active because they are necessary for the site to function.',
+      analytics: 'Analytics',
+      marketing: 'Marketing',
+      saveChoices: 'Save my choices',
     },
     login: {
       accedi: 'Log in',
@@ -580,8 +596,8 @@ export const TRANSLATIONS = {
     },
     product: {
       addToCart: 'Add to cart',
-      soldOut: 'Reserve',
-      prenotaAggiungi: 'Reserve and add to cart',
+      soldOut: 'Buy now',
+      prenotaAggiungi: 'Add to cart',
     },
     hero: {
       slides: [
@@ -593,7 +609,7 @@ export const TRANSLATIONS = {
       ],
       discoverAnyme: 'Discover who you are',
       shopNow: 'You know who you are',
-      rotatingCta: ['Reserve yours', 'Reserve now'],
+      rotatingCta: ['Buy yours', 'Buy now'],
     },
     animaGrid: {
       le6Anyme: 'What woman do you feel like today?',
@@ -871,8 +887,8 @@ export const TRANSLATIONS = {
       sortNewest: 'Newest',
     },
     preorder: {
-      ctaButton: 'Reserve and add to cart',
-      panelTitle: 'Reserve your product',
+      ctaButton: 'Add to cart',
+      panelTitle: 'Buy your product',
       googleButton: 'Continue with Google',
       orDivider: 'or',
       nameLabel: 'Name (optional)',
@@ -882,15 +898,15 @@ export const TRANSLATIONS = {
       consentLabel:
         'I want to receive exclusive news, early access, and dedicated perks',
       privacyLink: 'Privacy Policy',
-      submitButton: 'Reserve your spot — no payment now',
-      confirmTitle: 'Reservation registered.',
+      submitButton: 'Confirm your order — no payment now',
+      confirmTitle: 'Order registered.',
       confirmBody:
         'Your cart is on its way by email. Complete it as soon as we open payments.',
       cartNote:
-        "We're preparing the first batch. Reserve to be among the first.",
+        "We're preparing the first batch. Buy to be among the first.",
       errorRetry: 'Something went wrong. Please try again.',
       consentRequired: 'Please agree to receive our updates to continue.',
-      submitting: 'Reserving…',
+      submitting: 'Processing…',
     },
     prossimamente: {
       metaTitle: 'Anyma Beauty | Coming Soon',
@@ -923,16 +939,19 @@ export const TRANSLATIONS = {
       rivelaChiSei: 'Revela quién eres',
       laNostraStoria: 'Nuestra Historia',
       privacyPolicy: 'Política de Privacidad',
+      contatti: 'Contacto',
       scopriIlBlog: 'Descubre nuestro blog',
       areaLegale: 'Legal',
+      preferenzeCookie: 'Preferencias de cookies',
       lavoraConNoi: 'Trabaja con nosotros',
       rightsReserved: 'Todos los derechos reservados',
     },
     payments: {
       etichetta: 'Pagos',
+      carta: 'Tarjeta de crédito',
       paypal: 'PayPal',
-      bonifico: 'Transferencia instantánea',
-      ritiro: 'Recogida en tienda',
+      applePay: 'Apple Pay',
+      klarna: 'Klarna',
     },
     support: {
       close: 'Cerrar',
@@ -957,7 +976,12 @@ export const TRANSLATIONS = {
       privacyPolicy: 'Política de Privacidad',
       bodyEnd: 'para más información.',
       reject: 'Rechazar',
+      customize: 'Personalizar',
       acceptAll: 'Aceptar todo',
+      technicalNote: 'Las cookies técnicas están siempre activas porque son necesarias para el funcionamiento del sitio.',
+      analytics: 'Estadística',
+      marketing: 'Marketing',
+      saveChoices: 'Guardar mis opciones',
     },
     login: {
       accedi: 'Iniciar sesión',
@@ -1029,8 +1053,8 @@ export const TRANSLATIONS = {
     },
     product: {
       addToCart: 'Añadir al carrito',
-      soldOut: 'Reservar',
-      prenotaAggiungi: 'Reserva y añade al carrito',
+      soldOut: 'Comprar ahora',
+      prenotaAggiungi: 'Añadir al carrito',
     },
     hero: {
       slides: [
@@ -1042,7 +1066,7 @@ export const TRANSLATIONS = {
       ],
       discoverAnyme: 'Descubre quién eres',
       shopNow: 'Tú sabes quién eres',
-      rotatingCta: ['Reserva el tuyo', 'Reserva ahora'],
+      rotatingCta: ['Compra el tuyo', 'Comprar ahora'],
     },
     animaGrid: {
       le6Anyme: '¿Qué mujer te sientes hoy?',
@@ -1321,8 +1345,8 @@ export const TRANSLATIONS = {
       sortNewest: 'Novedades',
     },
     preorder: {
-      ctaButton: 'Reserva y añade al carrito',
-      panelTitle: 'Reserva tu producto',
+      ctaButton: 'Añadir al carrito',
+      panelTitle: 'Compra tu producto',
       googleButton: 'Continuar con Google',
       orDivider: 'o',
       nameLabel: 'Nombre (opcional)',
@@ -1332,16 +1356,16 @@ export const TRANSLATIONS = {
       consentLabel:
         'Quiero recibir novedades, accesos reservados y ventajas dedicadas',
       privacyLink: 'Política de Privacidad',
-      submitButton: 'Reserva tu lugar — sin pago por ahora',
-      confirmTitle: 'Reserva registrada.',
+      submitButton: 'Confirma tu pedido — sin pago por ahora',
+      confirmTitle: 'Pedido registrado.',
       confirmBody:
         'Te llega tu carrito por email. Lo completas en cuanto abramos los pagos.',
       cartNote:
-        'Estamos preparando el primer lote. Reserva para ser de las primeras.',
+        'Estamos preparando el primer lote. Compra para ser de las primeras.',
       errorRetry: 'Algo salió mal. Inténtalo de nuevo.',
       consentRequired:
         'Para continuar, acepta recibir nuestras comunicaciones.',
-      submitting: 'Reservando…',
+      submitting: 'Procesando…',
     },
     prossimamente: {
       metaTitle: 'Anyma Beauty | Muy Pronto',
