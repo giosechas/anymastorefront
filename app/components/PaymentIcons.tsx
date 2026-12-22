@@ -1,23 +1,12 @@
-import {PAYPAL_MARK_URL} from '~/lib/config';
+import {PAYPAL_MARK_URL, PAYMENT_METHODS} from '~/lib/config';
 import {useT} from '~/lib/i18n';
 
 /**
- * The payment methods the checkout can actually take.
- *
- * This used to be a row of hand-drawn card logos (Visa, Mastercard, Amex,
- * Apple Pay, Google Pay). They rendered as unreadable grey blobs, but the
- * real problem was that they promised five methods the checkout refuses:
- * someone who trusts the row and reaches checkout finds nothing to pay with.
- *
- * PayPal's mark is shown when PAYPAL_MARK_URL points at the official asset
- * uploaded to Shopify Files; the other two methods are named in words, since
- * a bank transfer and collection in store have no logo. Add card marks back —
- * using each network's official asset, never a redrawn path — once Shopify
- * Payments is approved.
+ * Shows the active payment methods, driven entirely by the
+ * PAYMENT_METHODS constant in config.ts so every surface stays in sync.
  */
 export function PaymentIcons({className = ''}: {className?: string}) {
   const t = useT();
-  const words = [t('payments.bonifico'), t('payments.ritiro')];
 
   return (
     <div
@@ -27,23 +16,26 @@ export function PaymentIcons({className = ''}: {className?: string}) {
         {t('payments.etichetta')}
       </span>
 
-      {PAYPAL_MARK_URL ? (
-        <img
-          src={PAYPAL_MARK_URL}
-          alt={t('payments.paypal')}
-          loading="lazy"
-          className="h-5 w-auto opacity-80"
-        />
-      ) : (
-        <span>{t('payments.paypal')}</span>
-      )}
+      {PAYMENT_METHODS.map((key, i) => {
+        const label = t(`payments.${key}`);
+        const showPaypalMark = key === 'paypal' && PAYPAL_MARK_URL;
 
-      {words.map((word) => (
-        <span key={word} className="flex items-center gap-3">
-          <span aria-hidden="true">·</span>
-          {word}
-        </span>
-      ))}
+        return (
+          <span key={key} className="flex items-center gap-3">
+            {i > 0 && <span aria-hidden="true">·</span>}
+            {showPaypalMark ? (
+              <img
+                src={PAYPAL_MARK_URL}
+                alt={label}
+                loading="lazy"
+                className="h-5 w-auto opacity-80"
+              />
+            ) : (
+              label
+            )}
+          </span>
+        );
+      })}
     </div>
   );
 }
