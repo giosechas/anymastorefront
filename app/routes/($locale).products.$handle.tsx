@@ -58,7 +58,10 @@ import {
   getLipstickModelVideos,
 } from '~/lib/lipstickModelPhoto';
 import {getGlossModelPhotos, getGlossModelVideos} from '~/lib/glossModelPhoto';
-import {getMascaraModelPhoto} from '~/lib/mascaraModelPhoto';
+import {
+  getMascaraModelPhoto,
+  getPervincaModelPhotos,
+} from '~/lib/mascaraModelPhoto';
 import {getMascaraModelVideos} from '~/lib/mascaraModelVideo';
 import {getLipstickHeroVideo} from '~/lib/lipstickHeroVideo';
 import {trackMetaViewContent} from '~/components/CookieBanner';
@@ -311,10 +314,16 @@ export default function Product() {
   const pdpTabs = rawPdpTabs.filter((tab): tab is PdpTab => tab !== null);
   const displayTitle = getComposedTitle(product.productType, colorTag, code);
   const video = getProductVideo(product.productType, anima?.handle, colorTag);
-  const mascaraModelPhoto = getMascaraModelPhoto(
+  // Pervinca has its own photos (already in the Shopify gallery too), so the
+  // black-mascara photo/videos must not show on it.
+  const pervincaModelPhotos = getPervincaModelPhotos(
     product.productType,
     anima?.handle,
+    colorTag,
   );
+  const mascaraModelPhoto = pervincaModelPhotos.length
+    ? undefined
+    : getMascaraModelPhoto(product.productType, anima?.handle);
   const lipstickModelPhotos = getLipstickModelPhotos(
     product.productType,
     colorTag,
@@ -329,10 +338,9 @@ export default function Product() {
     colorTag,
   );
   const glossModelVideos = getGlossModelVideos(product.productType, colorTag);
-  const mascaraModelVideos = getMascaraModelVideos(
-    product.productType,
-    anima?.handle,
-  );
+  const mascaraModelVideos = pervincaModelPhotos.length
+    ? []
+    : getMascaraModelVideos(product.productType, anima?.handle);
   const colorModelVideos = lipstickModelVideos.length
     ? lipstickModelVideos
     : glossModelVideos.length
@@ -342,7 +350,9 @@ export default function Product() {
     Math.floor(Math.random() * colorModelVideos.length),
   );
   const colorVideo = colorModelVideos[colorVideoIndex];
-  const guardaloAddossoPhoto = !colorVideo ? mascaraModelPhoto : undefined;
+  const guardaloAddossoPhoto = !colorVideo
+    ? (mascaraModelPhoto ?? pervincaModelPhotos[0])
+    : undefined;
   const heroVideo = getLipstickHeroVideo(
     product.productType,
     anima?.key,

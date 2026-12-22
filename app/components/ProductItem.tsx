@@ -12,7 +12,10 @@ import {useAside} from '~/components/Aside';
 import {WishlistHeart} from '~/components/WishlistHeart';
 import {NotifyBell} from '~/components/NotifyBell';
 import {findAnimaByTag} from '~/lib/animas';
-import {getMascaraModelPhoto} from '~/lib/mascaraModelPhoto';
+import {
+  getMascaraModelPhoto,
+  getPervincaModelPhotos,
+} from '~/lib/mascaraModelPhoto';
 import {getLipstickModelPhotos} from '~/lib/lipstickModelPhoto';
 import {getGlossModelPhotos} from '~/lib/glossModelPhoto';
 import {getColorTag, getCatalogTitle} from '~/lib/productCopy';
@@ -76,11 +79,15 @@ export function ProductItem({
       }
     : undefined;
   const anima = 'tags' in product ? findAnimaByTag(product.tags) : undefined;
-  const mascaraModelPhoto =
+  const colorTag = 'tags' in product ? getColorTag(product.tags) : undefined;
+  const pervincaModelPhotos =
     'productType' in product
+      ? getPervincaModelPhotos(product.productType, anima?.handle, colorTag)
+      : [];
+  const mascaraModelPhoto =
+    'productType' in product && !pervincaModelPhotos.length
       ? getMascaraModelPhoto(product.productType, anima?.handle)
       : undefined;
-  const colorTag = 'tags' in product ? getColorTag(product.tags) : undefined;
   const productType =
     'productType' in product ? product.productType : undefined;
   const displayTitle = !productType
@@ -96,7 +103,9 @@ export function ProductItem({
       : [];
   const colorModelPhotos = lipstickModelPhotos.length
     ? lipstickModelPhotos
-    : glossModelPhotos;
+    : glossModelPhotos.length
+      ? glossModelPhotos
+      : pervincaModelPhotos;
   const [colorPhotoIndex, setColorPhotoIndex] = useState(0);
   function pickNextColorPhoto() {
     if (colorModelPhotos.length < 2) return;
