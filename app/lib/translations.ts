@@ -406,6 +406,16 @@ export const TRANSLATIONS = {
       grazieBody:
         'Abbiamo ricevuto le tue parole. Le leggiamo e ti scriviamo prima di pubblicarle.',
     },
+    testimonianze: {
+      eyebrow: 'Le prime prove',
+      titolo: 'Chi l\u2019ha provato',
+      titoloProdotto: 'Chi l\u2019ha provato',
+      intro:
+        'Abbiamo mandato Anyma a chi di trucco vive ogni giorno. Hanno scritto loro, con parole loro.',
+      acquista: (prodotto: string) => `Acquista \u00b7 ${prodotto}`,
+      nota:
+        'Accanto a ogni testimonianza diciamo come chi scrive ha avuto il prodotto: comprato, oppure ricevuto per una collaborazione. Pubblichiamo solo dopo aver letto.',
+    },
     pack: {
       componiIlTuoPack: 'Componi il tuo Pack',
       subtitle: (name: string) =>
@@ -895,6 +905,16 @@ export const TRANSLATIONS = {
       grazieTitolo: 'Thank you',
       grazieBody:
         'We have your words. We will read them and write to you before publishing.',
+    },
+    testimonianze: {
+      eyebrow: 'First trials',
+      titolo: 'Who tried it',
+      titoloProdotto: 'Who tried it',
+      intro:
+        'We sent Anyma to people who live and breathe make-up. They wrote this themselves, in their own words.',
+      acquista: (prodotto: string) => `Buy \u00b7 ${prodotto}`,
+      nota:
+        'Next to every testimonial we say how the writer got the product: bought, or received for a collaboration. We publish only after reading.',
     },
     pack: {
       componiIlTuoPack: 'Build your Pack',
@@ -1386,6 +1406,16 @@ export const TRANSLATIONS = {
       grazieTitolo: 'Gracias',
       grazieBody:
         'Tenemos tus palabras. Las leemos y te escribimos antes de publicarlas.',
+    },
+    testimonianze: {
+      eyebrow: 'Las primeras pruebas',
+      titolo: 'Qui\u00e9n lo ha probado',
+      titoloProdotto: 'Qui\u00e9n lo ha probado',
+      intro:
+        'Mandamos Anyma a gente que vive del maquillaje. Lo escribieron ellas, con sus palabras.',
+      acquista: (prodotto: string) => `Compra \u00b7 ${prodotto}`,
+      nota:
+        'Junto a cada testimonio decimos c\u00f3mo consigui\u00f3 el producto quien escribe: comprado, o recibido por una colaboraci\u00f3n. Publicamos solo despu\u00e9s de leer.',
     },
     pack: {
       componiIlTuoPack: 'Arma tu Pack',
