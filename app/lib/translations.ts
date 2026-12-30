@@ -374,6 +374,38 @@ export const TRANSLATIONS = {
       body: 'Siamo sempre alla ricerca di persone che credono in ciò che facciamo: un make-up che non nasconde chi sei, ma lo rivela. Se pensi che il tuo talento possa aggiungere qualcosa ad Anyma Beauty, scrivici e raccontaci di te.',
       cta: 'Invia la tua candidatura',
     },
+    racconta: {
+      metaTitle: 'Anyma Beauty | Raccontaci la tua prova',
+      eyebrow: 'Le prime prove',
+      titolo: 'Raccontaci com\u2019\u00e8 andata',
+      intro:
+        'Hai ricevuto Anyma e l\u2019hai provato. Scrivi quello che pensi davvero, anche quello che non ti ha convinto: le tue parole finiscono sul sito, accanto al prodotto che hai provato.',
+      nome: 'Come ti chiami',
+      nomePlaceholder: 'Il nome che vuoi far leggere',
+      profilo: 'Il tuo profilo',
+      email: 'Email',
+      emailPlaceholder: 'Per risponderti, non si pubblica',
+      prodotto: 'Cosa hai provato',
+      prodottoPlaceholder: 'Scegli il prodotto',
+      parole: 'Le tue parole',
+      parolePlaceholder:
+        'Com\u2019\u00e8 al tatto, quanto tiene, quando lo useresti. Scrivi come parli.',
+      consenso:
+        'Autorizzo Anyma Beauty a pubblicare il mio nome, la mia foto e queste parole sul sito. Posso chiedere di rimuoverle quando voglio scrivendo a assistenza@anyma-beauty.com.',
+      relazione: 'Come hai avuto il prodotto',
+      relazionePlaceholder: 'Scegli',
+      relazioneComprato: 'L\u2019ho comprato',
+      relazioneCollab: 'In collaborazione con Anyma',
+      invia: 'Invia la tua prova',
+      invio: 'Invio in corso',
+      nota:
+        'Quello che scrivi non va online subito: lo leggiamo prima noi. Accanto alle tue parole indichiamo sempre come hai avuto il prodotto.',
+      errore: 'Non siamo riusciti a inviare. Riprova fra un momento.',
+      erroreConsenso: 'Senza la conferma non possiamo pubblicare le tue parole.',
+      grazieTitolo: 'Grazie',
+      grazieBody:
+        'Abbiamo ricevuto le tue parole. Le leggiamo e ti scriviamo prima di pubblicarle.',
+    },
     pack: {
       componiIlTuoPack: 'Componi il tuo Pack',
       subtitle: (name: string) =>
@@ -831,6 +863,38 @@ export const TRANSLATIONS = {
       title: 'Step into the Anyma world',
       body: "We're always looking for people who believe in what we do: make-up that doesn't hide who you are, but reveals it. If you think your talent could add something to Anyma Beauty, write to us and tell us about yourself.",
       cta: 'Send your application',
+    },
+    racconta: {
+      metaTitle: 'Anyma Beauty | Tell us how it went',
+      eyebrow: 'First trials',
+      titolo: 'Tell us how it went',
+      intro:
+        'You received Anyma and tried it. Write what you really think, including what did not convince you: your words go on the site, next to the product you tried.',
+      nome: 'Your name',
+      nomePlaceholder: 'The name you want shown',
+      profilo: 'Your profile',
+      email: 'Email',
+      emailPlaceholder: 'So we can reply, never published',
+      prodotto: 'What you tried',
+      prodottoPlaceholder: 'Choose the product',
+      parole: 'Your words',
+      parolePlaceholder:
+        'How it feels, how long it lasts, when you would wear it. Write the way you speak.',
+      consenso:
+        'I allow Anyma Beauty to publish my name, my photo and these words on the site. I can ask for them to be removed at any time by writing to assistenza@anyma-beauty.com.',
+      relazione: 'How you got the product',
+      relazionePlaceholder: 'Choose',
+      relazioneComprato: 'I bought it',
+      relazioneCollab: 'Working with Anyma',
+      invia: 'Send your trial',
+      invio: 'Sending',
+      nota:
+        'What you write does not go online straight away: we read it first. Your words always carry a note saying how you got the product.',
+      errore: 'We could not send it. Please try again in a moment.',
+      erroreConsenso: 'Without the confirmation we cannot publish your words.',
+      grazieTitolo: 'Thank you',
+      grazieBody:
+        'We have your words. We will read them and write to you before publishing.',
     },
     pack: {
       componiIlTuoPack: 'Build your Pack',
@@ -1290,6 +1354,38 @@ export const TRANSLATIONS = {
       title: 'Entra en el mundo Anyma',
       body: 'Siempre estamos buscando personas que crean en lo que hacemos: un maquillaje que no esconde quién eres, sino que lo revela. Si crees que tu talento puede sumar algo a Anyma Beauty, escríbenos y cuéntanos sobre ti.',
       cta: 'Envía tu candidatura',
+    },
+    racconta: {
+      metaTitle: 'Anyma Beauty | Cu\u00e9ntanos tu prueba',
+      eyebrow: 'Las primeras pruebas',
+      titolo: 'Cu\u00e9ntanos qu\u00e9 tal fue',
+      intro:
+        'Recibiste Anyma y lo probaste. Escribe lo que piensas de verdad, tambi\u00e9n lo que no te convenci\u00f3: tus palabras van al sitio, junto al producto que probaste.',
+      nome: 'C\u00f3mo te llamas',
+      nomePlaceholder: 'El nombre que quieres que se lea',
+      profilo: 'Tu perfil',
+      email: 'Email',
+      emailPlaceholder: 'Para responderte, no se publica',
+      prodotto: 'Qu\u00e9 probaste',
+      prodottoPlaceholder: 'Elige el producto',
+      parole: 'Tus palabras',
+      parolePlaceholder:
+        'C\u00f3mo se siente, cu\u00e1nto dura, cu\u00e1ndo lo usar\u00edas. Escribe como hablas.',
+      consenso:
+        'Autorizo a Anyma Beauty a publicar mi nombre, mi foto y estas palabras en el sitio. Puedo pedir que se retiren cuando quiera escribiendo a assistenza@anyma-beauty.com.',
+      relazione: 'C\u00f3mo conseguiste el producto',
+      relazionePlaceholder: 'Elige',
+      relazioneComprato: 'Lo compr\u00e9',
+      relazioneCollab: 'En colaboraci\u00f3n con Anyma',
+      invia: 'Env\u00eda tu prueba',
+      invio: 'Enviando',
+      nota:
+        'Lo que escribes no sale publicado al momento: lo leemos antes. Junto a tus palabras indicamos siempre c\u00f3mo conseguiste el producto.',
+      errore: 'No hemos podido enviarlo. Int\u00e9ntalo de nuevo en un momento.',
+      erroreConsenso: 'Sin la confirmaci\u00f3n no podemos publicar tus palabras.',
+      grazieTitolo: 'Gracias',
+      grazieBody:
+        'Tenemos tus palabras. Las leemos y te escribimos antes de publicarlas.',
     },
     pack: {
       componiIlTuoPack: 'Arma tu Pack',
