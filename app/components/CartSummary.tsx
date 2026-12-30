@@ -27,12 +27,19 @@ export function CartSummary({cart, layout}: CartSummaryProps) {
 
   const isAside = layout === 'aside';
 
+  // In the drawer the summary is capped and scrolls, while the checkout
+  // button stays pinned below it. Left to grow, the totals, the codes and
+  // the trust lines together are taller than a phone screen, and since the
+  // summary never shrank the products were pushed out of view entirely.
+  const detailsClass = isAside ? 'min-h-0 overflow-y-auto px-4 pt-3' : '';
+  const actionsClass = isAside ? 'shrink-0 px-4 pb-4 pt-2' : '';
+
   return (
     <div
       aria-labelledby={summaryId}
       className={
         isAside
-          ? 'shrink-0 border-t border-nero/10 bg-paper px-4 pb-4 pt-3'
+          ? 'flex max-h-[60%] shrink-0 flex-col border-t border-nero/10 bg-paper'
           : 'mt-6'
       }
     >
@@ -40,6 +47,7 @@ export function CartSummary({cart, layout}: CartSummaryProps) {
         {t('cart.totals')}
       </h4>
 
+      <div className={detailsClass}>
       {prelaunchMode ? (
         <p className="py-3 text-center text-xs leading-relaxed text-nero/60">
           {t('preorder.cartNote')}
@@ -61,7 +69,7 @@ export function CartSummary({cart, layout}: CartSummaryProps) {
 
           <p className="text-xs text-nero/40">{t('cart.shippingNote')}</p>
 
-          <DiscountNudge discountCodes={cart?.discountCodes} />
+          <DiscountNudge discountCodes={cart?.discountCodes} layout={layout} />
 
           <CartDiscounts
             discountCodes={cart?.discountCodes}
@@ -77,12 +85,16 @@ export function CartSummary({cart, layout}: CartSummaryProps) {
         </>
       )}
 
-      <CartCheckoutActions
-        checkoutUrl={cart?.checkoutUrl}
-        prelaunchMode={prelaunchMode}
-      />
+      </div>
 
-      {!prelaunchMode && <CartTrustElements />}
+      <div className={actionsClass}>
+        <CartCheckoutActions
+          checkoutUrl={cart?.checkoutUrl}
+          prelaunchMode={prelaunchMode}
+        />
+
+        {!prelaunchMode && <CartTrustElements layout={layout} />}
+      </div>
     </div>
   );
 }
@@ -122,8 +134,21 @@ function CartCheckoutActions({
   );
 }
 
-function CartTrustElements() {
+function CartTrustElements({layout}: {layout: CartLayout}) {
   const t = useT();
+  // Four lines plus the payment row cost about 140px of a phone screen,
+  // which is room the products need. The drawer keeps the two that answer
+  // a doubt at the moment of paying; the cart page keeps all four.
+  if (layout === 'aside') {
+    return (
+      <div className="mt-3 space-y-2">
+        <TrustLine icon={<LockIcon />} text={t('cart.secureCheckout')} />
+        <TrustLine icon={<ReturnIcon />} text={t('cart.freeReturns')} />
+        <PaymentIcons className="mt-2 justify-center" />
+      </div>
+    );
+  }
+
   return (
     <div className="mt-4 space-y-2">
       <TrustLine icon={<LockIcon />} text={t('cart.secureCheckout')} />

@@ -7,8 +7,6 @@
 @layer components {
 :root {
   --aside-width: 400px;
-  --cart-aside-summary-height-with-discount: 300px;
-  --cart-aside-summary-height: 250px;
   --grid-item-width: 355px;
   --header-height: 72px;
   --top-bars-height: var(--header-height);
@@ -108,7 +106,11 @@ aside {
   box-shadow: 0 0 50px rgba(0, 0, 0, 0.3);
   display: flex;
   flex-direction: column;
+  /* 100vh is the viewport without the browser's chrome, so inside an in-app
+     browser the drawer is taller than what you can see and its bottom is cut
+     off. dvh follows the chrome; the vh line stays as a fallback. */
   height: 100vh;
+  height: 100dvh;
   width: min(var(--aside-width), 100vw);
   position: fixed;
   right: calc(-1 * var(--aside-width));
@@ -155,6 +157,7 @@ aside main.flex-1 {
   display: flex;
   flex-direction: column;
   height: calc(100vh - var(--header-height));
+  height: calc(100dvh - var(--header-height));
 }
 
 aside p {

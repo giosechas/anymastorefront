@@ -55,7 +55,12 @@ export function CartMain({layout, cart: originalCart}: CartMainProps) {
         <>
           <div
             className={
-              layout === 'aside' ? 'flex-1 overflow-y-auto px-4' : ''
+              layout === 'aside'
+                ? // min-h-0 lets this shrink; without it a tall summary
+                  // squeezes the items to nothing and the drawer opens on
+                  // the totals with no products in sight.
+                  'min-h-0 flex-1 overflow-y-auto px-4'
+                : ''
             }
           >
             <p id="cart-lines" className="sr-only">
