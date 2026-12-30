@@ -57,6 +57,8 @@ import {
   getLipstickModelPhotos,
   getLipstickModelVideos,
 } from '~/lib/lipstickModelPhoto';
+import {getTestimonials} from '~/lib/testimonials';
+import {TestimonialsSection} from '~/components/TestimonialsSection';
 import {getGlossModelPhotos, getGlossModelVideos} from '~/lib/glossModelPhoto';
 import {getMascaraModelPhoto} from '~/lib/mascaraModelPhoto';
 import {getMascaraModelVideos} from '~/lib/mascaraModelVideo';
@@ -230,11 +232,25 @@ function loadDeferredData(
     );
   });
 
-  return {recommendedProducts};
+  const testimonials = getTestimonials(context.storefront, currentHandle).catch(
+    (err: Error) => {
+      console.error(err);
+      return [];
+    },
+  );
+
+  return {recommendedProducts, testimonials};
 }
 
 export default function Product() {
-  const {product, anima, siblings, animaVariants, recommendedProducts} =
+  const {
+    product,
+    anima,
+    siblings,
+    animaVariants,
+    recommendedProducts,
+    testimonials,
+  } =
     useLoaderData<typeof loader>();
   const {code, href} = useLocale();
   const t = useT();
@@ -567,6 +583,14 @@ export default function Product() {
           tagline={getCommunityTagline(product.productType, colorTag, code)}
         />
       </div>
+
+      <Suspense fallback={null}>
+        <Await resolve={testimonials} errorElement={null}>
+          {(items) => (
+            <TestimonialsSection testimonials={items} variant="product" />
+          )}
+        </Await>
+      </Suspense>
 
       <div className="mt-12 border-t border-nero/10 pt-8">
         <h2 className="font-display text-lg uppercase tracking-[0.1em] text-nero">

@@ -9,6 +9,8 @@ import {useParallaxOffset} from '~/hooks/useParallaxOffset';
 import {getTikTokPosts} from '~/lib/tiktok';
 import {getInstagramPosts} from '~/lib/instagram';
 import {mergeSocialFeed, type SocialPost} from '~/lib/socialFeed';
+import {getTestimonials} from '~/lib/testimonials';
+import {TestimonialsSection} from '~/components/TestimonialsSection';
 import {
   ACTIVE_ANIMAS,
   getAnimaGalleryImages,
@@ -115,9 +117,17 @@ function loadDeferredData({context}: Route.LoaderArgs) {
     }),
   ]).then(([ig, tt]) => mergeSocialFeed(ig, tt, 6));
 
+  const testimonials = getTestimonials(context.storefront).catch(
+    (err: Error) => {
+      console.error(err);
+      return [];
+    },
+  );
+
   return {
     recommendedProducts,
     socialFeed,
+    testimonials,
   };
 }
 
@@ -181,6 +191,7 @@ export default function Homepage() {
       <PackSection />
       <PhilosophySection />
       <BrandStoryTeaser />
+      <HomeTestimonials testimonials={data.testimonials} />
       <SocialSection feed={data.socialFeed} />
       <FoundersSection />
     </div>
@@ -994,3 +1005,17 @@ const RECOMMENDED_PRODUCTS_QUERY = `#graphql
     }
   }
 ` as const;
+
+function HomeTestimonials({
+  testimonials,
+}: {
+  testimonials: Promise<Awaited<ReturnType<typeof getTestimonials>>>;
+}) {
+  return (
+    <Suspense fallback={null}>
+      <Await resolve={testimonials} errorElement={null}>
+        {(items) => <TestimonialsSection testimonials={items} />}
+      </Await>
+    </Suspense>
+  );
+}
