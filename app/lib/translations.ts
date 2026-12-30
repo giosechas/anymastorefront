@@ -291,6 +291,7 @@ export const TRANSLATIONS = {
         'Tocca il codice per copiarlo, poi incollalo nel campo “Codice sconto”.',
       scontoManuale:
         'Tieni premuto il codice per copiarlo, poi incollalo qui sotto.',
+      scontoManualeBreve: 'Tieni premuto per copiare',
       freeShipping: 'Spedizione gratuita',
       secureCheckout: 'Checkout sicuro e crittografato',
       freeReturns: 'Reso gratuito entro 14 giorni',
@@ -791,6 +792,7 @@ export const TRANSLATIONS = {
       scontoIstruzione:
         'Tap the code to copy it, then paste it into the “Discount code” field.',
       scontoManuale: 'Press and hold the code to copy it, then paste it below.',
+      scontoManualeBreve: 'Press and hold to copy',
       freeShipping: 'Free shipping',
       secureCheckout: 'Secure, encrypted checkout',
       freeReturns: 'Free returns within 14 days',
@@ -1292,6 +1294,7 @@ export const TRANSLATIONS = {
         'Toca el código para copiarlo y pégalo en el campo «Código de descuento».',
       scontoManuale:
         'Mantén pulsado el código para copiarlo y pégalo aquí debajo.',
+      scontoManualeBreve: 'Mantén pulsado para copiar',
       freeShipping: 'Envío gratuito',
       secureCheckout: 'Pago seguro y encriptado',
       freeReturns: 'Devolución gratuita en 14 días',
