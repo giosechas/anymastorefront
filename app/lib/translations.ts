@@ -293,6 +293,8 @@ export const TRANSLATIONS = {
         'Tieni premuto il codice per copiarlo, poi incollalo qui sotto.',
       scontoManualeBreve: 'Tieni premuto per copiare',
       scontoApplicato: 'Sconto applicato',
+      scontoAlCheckout:
+        'Codice accettato. Lo sconto viene calcolato al checkout, prima del pagamento.',
       totale: 'Totale',
       freeShipping: 'Spedizione gratuita',
       secureCheckout: 'Checkout sicuro e crittografato',
@@ -796,6 +798,8 @@ export const TRANSLATIONS = {
       scontoManuale: 'Press and hold the code to copy it, then paste it below.',
       scontoManualeBreve: 'Press and hold to copy',
       scontoApplicato: 'Discount applied',
+      scontoAlCheckout:
+        'Code accepted. The discount is worked out at checkout, before you pay.',
       totale: 'Total',
       freeShipping: 'Free shipping',
       secureCheckout: 'Secure, encrypted checkout',
@@ -1300,6 +1304,8 @@ export const TRANSLATIONS = {
         'Mantén pulsado el código para copiarlo y pégalo aquí debajo.',
       scontoManualeBreve: 'Mantén pulsado para copiar',
       scontoApplicato: 'Descuento aplicado',
+      scontoAlCheckout:
+        'Código aceptado. El descuento se calcula en el checkout, antes de pagar.',
       totale: 'Total',
       freeShipping: 'Envío gratuito',
       secureCheckout: 'Pago seguro y encriptado',
