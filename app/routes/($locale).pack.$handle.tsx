@@ -6,8 +6,8 @@ import {
   HIDE_PRICES,
   PACK_DISCOUNT_CODE,
   PACK_TRIO_PRICE,
-  PRELAUNCH_CTA,
 } from '~/lib/config';
+import {usePrelaunchMode} from '~/root';
 import {findAnimaByCollectionHandle, type AnimaKey} from '~/lib/animas';
 import {
   COLOR_SWATCH_HEX,
@@ -107,6 +107,7 @@ export default function Pack() {
     byCategory[category]?.find((p) => p.handle === selection[category]),
   );
 
+  const prelaunchMode = usePrelaunchMode();
   const allSelected = selectedProducts.every(Boolean);
   const total = selectedProducts.reduce(
     (sum, p) => sum + Number(p?.priceRange.minVariantPrice.amount ?? 0),
@@ -129,6 +130,14 @@ export default function Pack() {
     // (82,70) instead of the pack price this page shows.
     return `${href(`/cart/${lines}`)}?discount=${PACK_DISCOUNT_CODE}`;
   }, [selectedProducts, allSelected, href]);
+
+  // The rest of the shop opens or closes buying with PRELAUNCH_MODE, read
+  // through usePrelaunchMode. The pack used PRELAUNCH_CTA instead, a fixed
+  // constant that only changes button wording elsewhere: so with the shop
+  // open and selling, the pack alone could not be bought. Choosing the three
+  // products led to a disabled button and no way forward.
+  const canCheckout =
+    !prelaunchMode && Boolean(checkoutHref) && allAvailable;
 
   return (
     <div className="mx-auto max-w-3xl px-6 py-10 sm:py-16">
@@ -245,7 +254,7 @@ export default function Pack() {
           </>
         )}
 
-        {!PRELAUNCH_CTA && checkoutHref && allAvailable ? (
+        {canCheckout ? (
           <a
             href={checkoutHref}
             className="mt-6 block w-full border border-nero bg-nero px-8 py-4 text-center text-xs uppercase tracking-[0.2em] text-paper transition-colors hover:bg-transparent hover:text-nero"
@@ -258,7 +267,11 @@ export default function Pack() {
             disabled
             className="mt-6 block w-full cursor-not-allowed border border-nero/30 bg-nero/10 px-8 py-4 text-center text-xs uppercase tracking-[0.2em] text-nero/40"
           >
-            {t('product.soldOut')}
+            {!allSelected
+              ? t('pack.scegliTutti')
+              : !allAvailable
+                ? t('pack.nonDisponibile')
+                : t('product.soldOut')}
           </button>
         )}
       </div>
