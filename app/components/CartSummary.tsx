@@ -27,6 +27,30 @@ export function CartSummary({cart, layout}: CartSummaryProps) {
 
   const isAside = layout === 'aside';
 
+  // Shopify's cart subtotal is the sum of the lines: an order-level discount
+  // like NATALE15 never shows in it. Without this the code was accepted, the
+  // figure on screen did not move, and the saving only appeared at checkout —
+  // after the person had already decided whether to pay.
+  const allocations = cart?.discountAllocations ?? [];
+  const allocated = allocations.reduce(
+    (sum, allocation) =>
+      sum + Number(allocation?.discountedAmount?.amount ?? 0),
+    0,
+  );
+  // Two routes to the same number, because which one Shopify fills depends on
+  // the kind of discount: the allocations when it reports them, otherwise what
+  // the total is missing against the subtotal. Belt and braces on purpose —
+  // a saving that fails to show is the bug being fixed here.
+  const fromTotals =
+    Number(cart?.cost?.subtotalAmount?.amount ?? 0) -
+    Number(cart?.cost?.totalAmount?.amount ?? 0);
+  const discountedAmount =
+    allocated > 0 ? allocated : fromTotals > 0 ? fromTotals : 0;
+  const discountCurrency =
+    allocations[0]?.discountedAmount?.currencyCode ??
+    cart?.cost?.subtotalAmount?.currencyCode ??
+    'EUR';
+
   // In the drawer the summary is capped and scrolls, while the checkout
   // button stays pinned below it. Left to grow, the totals, the codes and
   // the trust lines together are taller than a phone screen, and since the
@@ -55,16 +79,47 @@ export function CartSummary({cart, layout}: CartSummaryProps) {
       ) : (
         <>
           {!HIDE_PRICES && (
-            <div className="flex items-center justify-between py-2">
-              <span className="text-sm text-nero/60">{t('cart.subtotal')}</span>
-              <span className="text-sm font-medium">
-                {cart?.cost?.subtotalAmount?.amount ? (
-                  <Money data={cart.cost.subtotalAmount} />
-                ) : (
-                  '-'
-                )}
-              </span>
-            </div>
+            <>
+              <div className="flex items-center justify-between py-2">
+                <span className="text-sm text-nero/60">
+                  {t('cart.subtotal')}
+                </span>
+                <span className="text-sm">
+                  {cart?.cost?.subtotalAmount?.amount ? (
+                    <Money data={cart.cost.subtotalAmount} />
+                  ) : (
+                    '-'
+                  )}
+                </span>
+              </div>
+
+              {discountedAmount > 0 && (
+                <div className="flex items-center justify-between py-2 text-fuchsia">
+                  <span className="text-sm">{t('cart.scontoApplicato')}</span>
+                  <span className="text-sm">
+                    &minus;{' '}
+                    <Money
+                      as="span"
+                      data={{
+                        amount: String(discountedAmount),
+                        currencyCode: discountCurrency,
+                      }}
+                    />
+                  </span>
+                </div>
+              )}
+
+              {discountedAmount > 0 && cart?.cost?.totalAmount?.amount && (
+                <div className="flex items-center justify-between border-t border-nero/10 py-2">
+                  <span className="text-sm font-medium text-nero">
+                    {t('cart.totale')}
+                  </span>
+                  <span className="text-sm font-medium">
+                    <Money data={cart.cost.totalAmount} />
+                  </span>
+                </div>
+              )}
+            </>
           )}
 
           <p className="text-xs text-nero/40">{t('cart.shippingNote')}</p>
