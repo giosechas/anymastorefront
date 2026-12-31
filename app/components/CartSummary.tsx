@@ -46,6 +46,13 @@ export function CartSummary({cart, layout}: CartSummaryProps) {
     Number(cart?.cost?.totalAmount?.amount ?? 0);
   const discountedAmount =
     allocated > 0 ? allocated : fromTotals > 0 ? fromTotals : 0;
+  // Shopify works out an order-level discount only at checkout, so a code can
+  // be accepted here with no amount to show. Saying nothing reads as a code
+  // that did not work, and people re-enter it or give up at the last step.
+  const hasApplicableCode = (cart?.discountCodes ?? []).some(
+    (d) => d?.applicable,
+  );
+  const amountOnlyAtCheckout = hasApplicableCode && discountedAmount === 0;
   const discountCurrency =
     allocations[0]?.discountedAmount?.currencyCode ??
     cart?.cost?.subtotalAmount?.currencyCode ??
@@ -120,6 +127,12 @@ export function CartSummary({cart, layout}: CartSummaryProps) {
                 </div>
               )}
             </>
+          )}
+
+          {amountOnlyAtCheckout && !HIDE_PRICES && (
+            <p className="py-1 text-xs leading-relaxed text-nero/60">
+              {t('cart.scontoAlCheckout')}
+            </p>
           )}
 
           <p className="text-xs text-nero/40">{t('cart.shippingNote')}</p>
