@@ -436,6 +436,8 @@ export const TRANSLATIONS = {
       risparmi: (listino: string, risparmio: string) =>
         `invece di ${listino} · risparmi ${risparmio}`,
       vaiAlPagamento: 'Vai al pagamento',
+      scegliTutti: 'Scegli i tre prodotti',
+      nonDisponibile: 'Una delle scelte è esaurita',
       attitudeLeopard:
         "Leopard è l'anima di chi occupa il proprio spazio senza chiedere scusa: presenza magnetica, grinta che protegge la sensibilità invece di nasconderla.",
       packagingLeopard:
@@ -941,6 +943,8 @@ export const TRANSLATIONS = {
       risparmi: (listino: string, risparmio: string) =>
         `instead of ${listino} · you save ${risparmio}`,
       vaiAlPagamento: 'Go to checkout',
+      scegliTutti: 'Choose all three products',
+      nonDisponibile: 'One of your choices is sold out',
       attitudeLeopard:
         'Leopard is the soul of someone who takes up her own space without apologizing: magnetic presence, grit that protects sensitivity instead of hiding it.',
       packagingLeopard:
@@ -1446,6 +1450,8 @@ export const TRANSLATIONS = {
       risparmi: (listino: string, risparmio: string) =>
         `en vez de ${listino} · ahorras ${risparmio}`,
       vaiAlPagamento: 'Ir al pago',
+      scegliTutti: 'Elige los tres productos',
+      nonDisponibile: 'Una de tus elecciones está agotada',
       attitudeLeopard:
         'Leopard es el alma de quien ocupa su propio espacio sin pedir disculpas: presencia magnética, garra que protege la sensibilidad en lugar de esconderla.',
       packagingLeopard:
